@@ -1,1 +1,9 @@
 node_modules/
+dist/
+
+# Secrets: never commit .env, but do commit the example
+.env
+.env.*
+!.env.example
+
+*.log
