@@ -1,0 +1,173 @@
+import type { Metadata } from "next";
+import {
+  HeartHandshake,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { IMAGES } from "@/components/site-data";
+import { CtaBand, PageHero, SectionTitle } from "@/components/ui";
+
+export const metadata: Metadata = {
+  title: "About Us",
+};
+
+const TEAM: readonly [string, string][] = [
+  ["Maya Shrestha", "Senior Counsellor"],
+  ["Rajan Adhikari", "Japan Education Advisor"],
+  ["Nisha Karki", "Documentation Officer"],
+  ["Suman Rai", "Visa Support Officer"],
+  ["Yuki Tanaka", "Language Advisor"],
+];
+
+const VALUES: readonly [LucideIcon, string, string][] = [
+  [HeartHandshake, "Care", "Every student is treated as an individual."],
+  [ShieldCheck, "Integrity", "Clear, responsible and honest advice."],
+  [Sparkles, "Excellence", "Careful work and high standards."],
+  [Users, "Partnership", "Students, parents and schools move together."],
+];
+
+const TRUST_STATS: readonly [string, string][] = [
+  ["500+", "Students guided"],
+  ["10+", "Institution connections"],
+  ["8", "Support stages"],
+  ["1:1", "Personal counselling"],
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About Us"
+        title="Helping Nepalese students reach their dreams in Japan."
+        text="We combine personal care, informed guidance and a practical process to make international education feel clear and achievable."
+        image={IMAGES.group}
+      />
+      <section className="section">
+        <div className="container split-layout">
+          <div>
+            <SectionTitle
+              eyebrow="Our story"
+              title="Built around one belief: good guidance changes lives."
+              text="Tokyo Ishashaki was created to give students and families in Nepal a more transparent, thoughtful way to explore education in Japan."
+            />
+            <p className="lead-copy">
+              We listen, explain your options honestly and help you build a plan
+              you can believe in—from your first question to your first day in
+              Japan.
+            </p>
+            <div className="value-pills">
+              <span>Student-first</span>
+              <span>Transparent</span>
+              <span>Responsible</span>
+              <span>Japan-focused</span>
+            </div>
+          </div>
+          <div className="image-composition">
+            <img
+              className="main-image"
+              src={IMAGES.group}
+              alt="Education advisors"
+            />
+            <img
+              className="floating-image"
+              src={IMAGES.study}
+              alt="Student counselling"
+            />
+          </div>
+        </div>
+      </section>
+      <section className="section cream-section">
+        <div className="container mission-grid">
+          <article>
+            <span>01</span>
+            <h3>Our mission</h3>
+            <p>
+              Empower Nepali students with reliable information, personal
+              guidance and end-to-end support.
+            </p>
+          </article>
+          <article className="featured">
+            <span>02</span>
+            <h3>Our vision</h3>
+            <p>
+              Become Nepal&apos;s most trusted bridge to Japanese education,
+              known for outcomes and integrity.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Our promise</h3>
+            <p>
+              Communicate clearly, protect student interests and remain
+              available throughout the journey.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Our values"
+            title="The standards behind every conversation"
+          />
+          <div className="feature-grid four">
+            {VALUES.map(([Icon, t, d]) => (
+              <article className="feature-card" key={t}>
+                <div className="icon-box">
+                  <Icon />
+                </div>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section dark-section">
+        <div className="container">
+          <SectionTitle
+            center
+            light
+            eyebrow="Why students trust us"
+            title="Focused experience. Personal attention. Clear progress."
+          />
+          <div className="stats-grid light-stats">
+            {TRUST_STATS.map(([n, l]) => (
+              <div className="stat" key={l}>
+                <strong>{n}</strong>
+                <span>{l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="People behind your journey"
+            title="Meet our team"
+          />
+          <div className="team-grid">
+            {TEAM.map(([n, r], i) => (
+              <article key={n}>
+                <div className="team-photo">
+                  <img
+                    src={i % 2 ? IMAGES.student : IMAGES.student2}
+                    alt={n}
+                  />
+                </div>
+                <h3>{n}</h3>
+                <p>{r}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}

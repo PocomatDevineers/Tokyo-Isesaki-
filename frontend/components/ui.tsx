@@ -1,0 +1,123 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { IMAGES, type ArticleTuple } from "./site-data";
+
+export function ButtonLink({
+  children,
+  to = "/counselling",
+  variant = "primary",
+}: {
+  children: ReactNode;
+  to?: string;
+  variant?: "primary" | "secondary" | "outline" | "white";
+}) {
+  return (
+    <Link className={`btn btn-${variant}`} href={to}>
+      {children}
+      <ArrowRight size={18} />
+    </Link>
+  );
+}
+
+export function SectionTitle({
+  eyebrow,
+  title,
+  text,
+  center = false,
+  light = false,
+}: {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  center?: boolean;
+  light?: boolean;
+}) {
+  return (
+    <div className={`section-title ${center ? "center" : ""} ${light ? "light" : ""}`}>
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  text,
+  image = IMAGES.tokyo,
+}: {
+  eyebrow: string;
+  title: string;
+  text: string;
+  image?: string;
+}) {
+  return (
+    <section className="page-hero">
+      <img src={image} alt="" />
+      <div className="page-hero-overlay" />
+      <div className="sun-disc" />
+      <span className="page-hero-jp" aria-hidden="true">
+        東京 ・ 日本
+      </span>
+      <div className="container page-hero-content">
+        <span className="eyebrow light-pill">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{text}</p>
+        <div className="breadcrumbs">
+          <Link href="/">Home</Link>
+          <ChevronRight size={15} />
+          <span>{eyebrow}</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand() {
+  return (
+    <section className="cta-band">
+      <div className="pattern" />
+      <div className="container cta-inner">
+        <div>
+          <span className="eyebrow light-pill">Your future is waiting</span>
+          <h2>Ready to start your Japan journey?</h2>
+          <p>
+            Talk to our counsellors and discover the study pathway that fits
+            your goals.
+          </p>
+        </div>
+        <div className="button-row">
+          <ButtonLink variant="white">Book Free Counselling</ButtonLink>
+          <ButtonLink to="/contact" variant="outline">
+            Contact Us
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ArticleCard({
+  article: [cat, title, text, img, date],
+}: {
+  article: ArticleTuple;
+}) {
+  return (
+    <article className="article-card">
+      <div className="image-wrap">
+        <img src={img} alt="" />
+        <span>{cat}</span>
+      </div>
+      <div className="card-body">
+        <small>{date} · 6 min read</small>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <Link href="/blog">
+          Read article <ArrowRight size={16} />
+        </Link>
+      </div>
+    </article>
+  );
+}

@@ -1,69 +1,389 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BadgeCheck,
+  CheckCircle2,
+  Clock3,
+  MapPin,
+  Star,
+} from "lucide-react";
+import { ARTICLES, IMAGES, PATHWAYS, SERVICES } from "@/components/site-data";
+import {
+  ArticleCard,
+  ButtonLink,
+  CtaBand,
+  SectionTitle,
+} from "@/components/ui";
 
-export default function Home() {
+const STATS: readonly [string, string][] = [
+  ["500+", "Students Guided"],
+  ["100+", "Successful Admissions"],
+  ["95%", "Visa Support Success"],
+  ["10+", "Institution Connections"],
+];
+
+const POPULAR_DESTINATIONS: readonly [string, string, string][] = [
+  ["Tokyo", IMAGES.tokyo, "Global, fast-paced, connected"],
+  ["Kyoto", IMAGES.sakura, "Historic, creative, inspiring"],
+  ["Osaka", IMAGES.city, "Friendly, vibrant, entrepreneurial"],
+  ["Nagoya", IMAGES.train, "Innovative, practical, affordable"],
+  ["Fukuoka", IMAGES.campus, "Relaxed, youthful, welcoming"],
+];
+
+const TIMELINE_STEPS = [
+  "Free counselling",
+  "Choose your path",
+  "Select institution",
+  "Prepare documents",
+  "Submit application",
+  "Visa preparation",
+  "Pre-departure",
+  "Begin your journey",
+] as const;
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <section className="home-hero">
+        <div className="hero-image">
+          <img src={IMAGES.hero} alt="Tokyo skyline glowing at blue hour" />
+          <div className="hero-overlay" />
+        </div>
+        <div className="hero-sun" />
+        <span className="hero-route" aria-hidden="true">
+          POKHARA <i /> TOKYO
+        </span>
+        <div className="container hero-content">
+          <span className="eyebrow light-pill">
+            Japanese Education &amp; Consultancy
+          </span>
+          <h1>
+            Your journey to <span>Japan</span> starts here.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p>
+            Study in Japan with trusted guidance, expert counselling and
+            complete application support from Nepal.
           </p>
+          <div className="button-row">
+            <ButtonLink>Get Free Counselling</ButtonLink>
+            <ButtonLink to="/study-in-japan" variant="white">
+              Explore Study in Japan
+            </ButtonLink>
+          </div>
+          <div className="hero-trust">
+            <div className="avatar-stack">
+              <img src={IMAGES.student} alt="" />
+              <img src={IMAGES.student2} alt="" />
+              <span>500+</span>
+            </div>
+            <p>
+              <strong>Helping Nepali students</strong>
+              <br />
+              turn Japan study dreams into reality.
+            </p>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+        <div className="hero-note">
+          <BadgeCheck />
+          <div>
+            <strong>Trusted support, every step</strong>
+            <small>From first counselling to arrival</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="stats-section">
+        <div className="container stats-grid">
+          {STATS.map(([n, l]) => (
+            <div className="stat" key={l}>
+              <strong>{n}</strong>
+              <span>{l}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section cream-section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Why Tokyo Ishashaki"
+            title="Guidance that goes beyond applications"
+            text="A knowledgeable, caring team and a clear process help you make every decision with confidence."
+          />
+          <div className="feature-grid">
+            {SERVICES.slice(0, 6).map(([Icon, title, text], i) => (
+              <article className="feature-card" key={title}>
+                <span className="feature-number">0{i + 1}</span>
+                <div className="icon-box">
+                  <Icon />
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Link href="/services">
+                  Learn more <ArrowRight size={16} />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container split-layout">
+          <div className="image-composition">
+            <img className="main-image" src={IMAGES.tokyo} alt="Tokyo skyline" />
+            <img
+              className="floating-image"
+              src={IMAGES.sakura}
+              alt="Cherry blossoms"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="vertical-japanese">日本で学ぶ</div>
+          </div>
+          <div>
+            <SectionTitle
+              eyebrow="Study in Japan"
+              title="Build your future in a country of possibility"
+              text="Japan combines world-class education, safe cities, innovation and rich culture—giving international students the confidence to grow."
+            />
+            <div className="check-list">
+              {[
+                "Globally respected education",
+                "Career opportunities in growing industries",
+                "Safe, connected and welcoming cities",
+                "Unique culture and student life",
+              ].map((x) => (
+                <div key={x}>
+                  <CheckCircle2 />
+                  <span>{x}</span>
+                </div>
+              ))}
+            </div>
+            <ButtonLink to="/study-in-japan">Explore Study in Japan</ButtonLink>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="section dark-section">
+        <div className="container">
+          <div className="title-row">
+            <SectionTitle
+              light
+              eyebrow="Popular destinations"
+              title="Find your place in Japan"
+              text="Every destination offers a distinct student experience."
+            />
+            <ButtonLink to="/study-in-japan" variant="outline">
+              View all cities
+            </ButtonLink>
+          </div>
+          <div className="destination-row">
+            {POPULAR_DESTINATIONS.map(([name, img, tag], i) => (
+              <article className="destination-card" key={name}>
+                <img src={img} alt={name} />
+                <div>
+                  <span>0{i + 1}</span>
+                  <h3>{name}</h3>
+                  <p>{tag}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Study pathways"
+            title="Find the right path for you"
+            text="Whatever your starting point, there is a practical route toward your future in Japan."
+          />
+          <div className="pathway-grid">
+            {PATHWAYS.map(([title, text, img, time]) => (
+              <article className="image-card" key={title}>
+                <div className="image-wrap">
+                  <img src={img} alt={title} />
+                  <span className="duration">
+                    <Clock3 size={14} />
+                    {time}
+                  </span>
+                </div>
+                <div className="card-body">
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <Link href="/courses">
+                    Explore pathway <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section cream-section">
+        <div className="container">
+          <div className="title-row">
+            <SectionTitle
+              eyebrow="Complete student support"
+              title="Everything you need, under one roof"
+              text="Clear answers and hands-on help at every step."
+            />
+            <ButtonLink to="/services" variant="secondary">
+              View all services
+            </ButtonLink>
+          </div>
+          <div className="service-strip">
+            {SERVICES.slice(6).map(([Icon, title, text]) => (
+              <article key={title}>
+                <Icon />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section process-section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Your journey, simplified"
+            title="How it works"
+            text="A transparent eight-step process keeps you informed and prepared."
+          />
+          <div className="timeline">
+            {TIMELINE_STEPS.map((x, i) => (
+              <div className="timeline-step" key={x}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <h3>{x}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Our network"
+            title="Partner schools & institutions"
+            text="Final recommendations are always based on your profile and goals."
+          />
+          <div className="partner-grid">
+            {[1, 2, 3, 4].map((i) => (
+              <article className="partner-card" key={i}>
+                <div className="partner-logo">
+                  TI<span>{i}</span>
+                </div>
+                <div>
+                  <h3>Partner Institution {String(i).padStart(2, "0")}</h3>
+                  <p>
+                    <MapPin size={15} /> Japan · Language &amp; career programs
+                  </p>
+                  <Link href="/schools">
+                    View institution <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section testimonial-section">
+        <div className="container testimonial-grid">
+          <div>
+            <SectionTitle
+              light
+              eyebrow="Student success"
+              title="Dreams that crossed borders"
+              text="Real students, determined journeys and support that made the next step possible."
+            />
+            <blockquote>
+              “Tokyo Ishashaki guided me through every step of my application.
+              Their counselling and documentation support made my journey much
+              easier.”
+            </blockquote>
+            <div className="student-meta">
+              <img src={IMAGES.student2} alt="Aarati Shrestha" />
+              <div>
+                <strong>Aarati Shrestha</strong>
+                <span>Japanese Language Program · Tokyo</span>
+              </div>
+            </div>
+            <ButtonLink to="/success-stories" variant="outline">
+              Read more stories
+            </ButtonLink>
+          </div>
+          <div className="testimonial-photo">
+            <img src={IMAGES.student2} alt="Student in Japan" />
+            <div className="quote-badge">
+              <Star fill="currentColor" />
+              <span>
+                Trusted by students
+                <br />
+                <strong>4.9/5 experience</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Beyond the classroom"
+            title="Life as a student in Japan"
+            text="Everyday life is part of the learning—from your first train ride to your new neighbourhood."
+          />
+          <div className="life-collage">
+            <figure className="large">
+              <img src={IMAGES.station} alt="Japan transport" />
+              <figcaption>Connected cities</figcaption>
+            </figure>
+            <figure>
+              <img src={IMAGES.study} alt="Student studying" />
+              <figcaption>Focused learning</figcaption>
+            </figure>
+            <figure>
+              <img src={IMAGES.sakura} alt="Cherry blossoms" />
+              <figcaption>Culture &amp; seasons</figcaption>
+            </figure>
+            <figure className="wide">
+              <img src={IMAGES.train} alt="Japan train" />
+              <figcaption>Explore Japan</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="section cream-section">
+        <div className="container">
+          <div className="title-row">
+            <SectionTitle
+              eyebrow="Insights & guidance"
+              title="Latest from Tokyo Ishashaki"
+              text="Practical, honest information to help you plan well."
+            />
+            <ButtonLink to="/blog" variant="secondary">
+              Visit our blog
+            </ButtonLink>
+          </div>
+          <div className="article-grid">
+            {ARTICLES.slice(0, 3).map((a) => (
+              <ArticleCard key={a[1]} article={a} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
   );
 }
