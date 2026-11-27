@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock3 } from "lucide-react";
 import { IMAGES } from "@/components/site-data";
 import { CtaBand, PageHero, SectionTitle } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Courses",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Courses & Study Pathways in Japan",
+  description:
+    "Explore Japanese language programs, vocational (Senmon) courses, IT, engineering, business, hospitality, healthcare, and design study pathways in Japan.",
+  path: "/courses",
+});
 
 const COURSES: readonly [string, string, string, string][] = [
   [
@@ -73,6 +78,7 @@ export default function CoursesPage() {
         title="Choose a course. Create your direction."
         text="Explore programs that connect your interests with meaningful study and career opportunities in Japan."
         image={IMAGES.study}
+        path="/courses"
       />
       <section className="section">
         <div className="container">
@@ -85,7 +91,12 @@ export default function CoursesPage() {
             {COURSES.map(([t, d, img, time]) => (
               <article className="image-card course-card" key={t}>
                 <div className="image-wrap">
-                  <img src={img} alt={t} />
+                  <Image
+                    src={img}
+                    alt=""
+                    fill
+                    sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 380px"
+                  />
                   <span className="duration">
                     <Clock3 size={14} />
                     {time}

@@ -10,10 +10,14 @@ import {
 import { EnquiryForm, type Field } from "@/components/enquiry-form";
 import { IMAGES } from "@/components/site-data";
 import { ButtonLink, PageHero, SectionTitle } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Our Pokhara Office",
+  description:
+    "Visit Tokyo Isesaki International Education Foundation Near Baby Land, Ward 9, New Road, Pokhara (Sun–Fri, 6 AM – 6 PM), call +977 61-577526 / 984-6574759, or send an online enquiry.",
+  path: "/contact",
+});
 
 const CONTACT_FIELDS: Field[] = [
   { label: "Full Name" },
@@ -60,6 +64,7 @@ export default function ContactPage() {
         title="Let's talk about your future in Japan."
         text="Visit our New Road, Pokhara office, call us directly or send an enquiry for Japanese language classes and Japan study/work counselling."
         image={IMAGES.group}
+        path="/contact"
       />
       <section className="section">
         <div className="container contact-layout">

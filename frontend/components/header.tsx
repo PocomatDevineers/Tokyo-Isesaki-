@@ -15,25 +15,10 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import { Logo } from "./logo";
 import { NAV_ITEMS } from "./site-data";
 
-export function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <Link
-      href="/"
-      className={`logo ${light ? "logo-light" : ""}`}
-      aria-label="Tokyo Isesaki home"
-    >
-      <span className="logo-mark">
-        <span>日</span>
-      </span>
-      <span className="logo-copy">
-        <strong>Tokyo Isesaki</strong>
-        <small>International Education Foundation</small>
-      </span>
-    </Link>
-  );
-}
+export { Logo };
 
 function HeaderBar({ pathname }: { pathname: string }) {
   const [openForPath, setOpenForPath] = useState<string | null>(null);

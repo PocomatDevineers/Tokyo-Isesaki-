@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { IMAGES } from "@/components/site-data";
 import { CtaBand, PageHero, SectionTitle } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Success Stories",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Student Success Stories",
+  description:
+    "Read real journeys from Nepali students guided by Tokyo Isesaki from Pokhara to Japanese language schools, vocational colleges, and universities across Japan.",
+  path: "/success-stories",
+});
 
 const STORIES: readonly [string, string, string, string, string][] = [
   [
@@ -39,6 +44,7 @@ export default function SuccessPage() {
         title="Every journey begins with a brave decision."
         text="Meet students who turned thoughtful planning, preparation and determination into a new beginning in Japan."
         image={IMAGES.hero}
+        path="/success-stories"
       />
       <section className="section">
         <div className="container">
@@ -53,7 +59,13 @@ export default function SuccessPage() {
                 className={`story-card ${i % 2 ? "reverse" : ""}`}
                 key={n}
               >
-                <img src={img} alt={n} />
+                <Image
+                  src={img}
+                  alt={n}
+                  width={720}
+                  height={600}
+                  sizes="(max-width: 760px) 100vw, 460px"
+                />
                 <div>
                   <span className="eyebrow">
                     Story {String(i + 1).padStart(2, "0")}

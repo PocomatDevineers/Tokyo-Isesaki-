@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import Image from "next/image";
 import { CalendarDays, Search } from "lucide-react";
 import { ARTICLES, IMAGES } from "./site-data";
 import { ArticleCard, ButtonLink } from "./ui";
@@ -19,24 +20,32 @@ export function BlogExplorer() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
-  const filtered = ARTICLES.filter((a) => {
-    const matchesQuery = a[1].toLowerCase().includes(query.toLowerCase());
-    if (!matchesQuery) return false;
-    if (activeCategory === "All") return true;
-    if (activeCategory === "Study in Japan") {
-      return a[0] === "Study Guide" || a[0] === "Japan Life";
-    }
-    if (activeCategory === "Japanese Language") {
-      return a[0] === "Language";
-    }
-    return a[0] === activeCategory;
-  });
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ARTICLES.filter((a) => {
+      if (q && !a[1].toLowerCase().includes(q)) return false;
+      if (activeCategory === "All") return true;
+      if (activeCategory === "Study in Japan") {
+        return a[0] === "Study Guide" || a[0] === "Japan Life";
+      }
+      if (activeCategory === "Japanese Language") {
+        return a[0] === "Language";
+      }
+      return a[0] === activeCategory;
+    });
+  }, [query, activeCategory]);
 
   return (
     <section className="section">
       <div className="container">
         <article className="featured-article">
-          <img src={IMAGES.sakura} alt="Japan in spring" />
+          <Image
+            src={IMAGES.sakura}
+            alt="Japan in spring"
+            width={800}
+            height={560}
+            sizes="(max-width: 960px) 100vw, 620px"
+          />
           <div>
             <span className="eyebrow">Featured guide</span>
             <h2>How to plan your study journey to Japan in 2026</h2>

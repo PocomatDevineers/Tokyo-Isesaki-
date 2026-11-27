@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { CircleDollarSign, Clock3, MapPin, Search } from "lucide-react";
 import { IMAGES } from "./site-data";
 import { ButtonLink } from "./ui";
@@ -11,38 +12,41 @@ const EXTRA_FILTERS: readonly [string, readonly string[]][] = [
   ["Budget", ["Any budget", "Under ¥750k", "¥750k–¥1m"]],
 ];
 
+const SCHOOL_COVERS = [IMAGES.campus, IMAGES.city, IMAGES.sakura] as const;
+
+const ALL_SCHOOLS = [1, 2, 3, 4, 5, 6].map((n, i) => ({
+  name: `Partner Institution ${String(n).padStart(2, "0")}`,
+  location: ["Tokyo", "Osaka", "Kyoto"][i % 3],
+  type: i % 2 ? "Vocational School" : "Language School",
+  course: i % 2 ? "Business, IT & Hospitality" : "Japanese Language",
+  duration: i % 2 ? "2 years" : "1–2 years",
+  cover: SCHOOL_COVERS[i % 3],
+}));
+
 export function SchoolsDirectory() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All types");
   const [location, setLocation] = useState("All locations");
   const [courseType, setCourseType] = useState("All courses");
 
-  const schools = useMemo(
-    () =>
-      [1, 2, 3, 4, 5, 6]
-        .map((n, i) => ({
-          name: `Partner Institution ${String(n).padStart(2, "0")}`,
-          location: ["Tokyo", "Osaka", "Kyoto"][i % 3],
-          type: i % 2 ? "Vocational School" : "Language School",
-          course: i % 2 ? "Business, IT & Hospitality" : "Japanese Language",
-          duration: i % 2 ? "2 years" : "1–2 years",
-        }))
-        .filter((s) => {
-          const matchesQuery =
-            s.name.toLowerCase().includes(query.toLowerCase()) ||
-            s.location.toLowerCase().includes(query.toLowerCase());
-          const matchesType = type === "All types" || s.type === type;
-          const matchesLocation =
-            location === "All locations" || s.location === location;
-          const matchesCourse =
-            courseType === "All courses" ||
-            (courseType === "Japanese" && s.course.includes("Japanese")) ||
-            (courseType === "Business" && s.course.includes("Business")) ||
-            (courseType === "Technology" && s.course.includes("IT"));
-          return matchesQuery && matchesType && matchesLocation && matchesCourse;
-        }),
-    [query, type, location, courseType]
-  );
+  const schools = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ALL_SCHOOLS.filter((s) => {
+      const matchesQuery =
+        !q ||
+        s.name.toLowerCase().includes(q) ||
+        s.location.toLowerCase().includes(q);
+      const matchesType = type === "All types" || s.type === type;
+      const matchesLocation =
+        location === "All locations" || s.location === location;
+      const matchesCourse =
+        courseType === "All courses" ||
+        (courseType === "Japanese" && s.course.includes("Japanese")) ||
+        (courseType === "Business" && s.course.includes("Business")) ||
+        (courseType === "Technology" && s.course.includes("IT"));
+      return matchesQuery && matchesType && matchesLocation && matchesCourse;
+    });
+  }, [query, type, location, courseType]);
 
   return (
     <section className="section directory">
@@ -95,18 +99,20 @@ export function SchoolsDirectory() {
             <strong>{schools.length} institutions</strong>
             <span>Based on your current filters</span>
           </div>
-          <select>
+          <select aria-label="Sort institutions">
             <option>Recommended</option>
             <option>Tuition: low to high</option>
           </select>
         </div>
         <div className="school-grid">
-          {schools.map((s, i) => (
+          {schools.map((s) => (
             <article className="school-card" key={s.name}>
               <div className="school-cover">
-                <img
-                  src={[IMAGES.campus, IMAGES.city, IMAGES.sakura][i % 3]}
-                  alt="Japanese campus"
+                <Image
+                  src={s.cover}
+                  alt=""
+                  fill
+                  sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 380px"
                 />
                 <span>{s.type}</span>
               </div>

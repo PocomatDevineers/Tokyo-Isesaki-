@@ -10,7 +10,7 @@ import {
   Play,
   Video,
 } from "lucide-react";
-import { Logo } from "./header";
+import { Logo } from "./logo";
 import { NAV_ITEMS } from "./site-data";
 
 function FooterLinks({

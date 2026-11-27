@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   HeartHandshake,
   ShieldCheck,
@@ -8,10 +9,14 @@ import {
 } from "lucide-react";
 import { IMAGES } from "@/components/site-data";
 import { CtaBand, PageHero, SectionTitle } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
-};
+  description:
+    "Learn about Tokyo Isesaki International Education Foundation Pvt. Ltd. (MOEST 2082/83 Reg. No. 899) in New Road, Pokhara—our mission, values, and Japan study advisors.",
+  path: "/about",
+});
 
 const TEAM: readonly [string, string][] = [
   ["Maya Shrestha", "Senior Counsellor"],
@@ -43,6 +48,7 @@ export default function AboutPage() {
         title="Helping Nepalese students reach their dreams in Japan."
         text="We combine personal care, informed guidance and a practical process to make international education feel clear and achievable."
         image={IMAGES.group}
+        path="/about"
       />
       <section className="section">
         <div className="container split-layout">
@@ -66,15 +72,21 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="image-composition">
-            <img
+            <Image
               className="main-image"
               src={IMAGES.group}
               alt="Education advisors"
+              width={800}
+              height={600}
+              sizes="(max-width: 760px) 100vw, 540px"
             />
-            <img
+            <Image
               className="floating-image"
               src={IMAGES.study}
               alt="Student counselling"
+              width={480}
+              height={320}
+              sizes="(max-width: 760px) 42vw, 240px"
             />
           </div>
         </div>
@@ -156,9 +168,12 @@ export default function AboutPage() {
             {TEAM.map(([n, r], i) => (
               <article key={n}>
                 <div className="team-photo">
-                  <img
+                  <Image
                     src={i % 2 ? IMAGES.student : IMAGES.student2}
                     alt={n}
+                    width={400}
+                    height={500}
+                    sizes="(max-width: 420px) 100vw, (max-width: 760px) 50vw, (max-width: 1240px) 33vw, 230px"
                   />
                 </div>
                 <h3>{n}</h3>

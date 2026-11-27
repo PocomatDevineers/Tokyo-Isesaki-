@@ -15,17 +15,17 @@ import {
 } from "lucide-react";
 
 export const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800",
-  tokyo: "https://images.unsplash.com/photo-1606044466411-207a9a49711f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1400",
-  sakura: "https://images.unsplash.com/photo-1542931287-023b922fa89b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1200",
-  campus: "https://images.unsplash.com/photo-1747581607991-c8b6aed9ec45?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1200",
-  study: "https://images.unsplash.com/photo-1763890965393-1cea435581ab?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1200",
-  group: "https://images.unsplash.com/photo-1758270704524-596810e891b5?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1200",
-  student: "https://images.unsplash.com/photo-1763890965405-a376a73dc8ed?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=900",
-  student2: "https://images.unsplash.com/photo-1770235621081-030607a06cee?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=900",
-  station: "https://images.unsplash.com/photo-1745666890351-f405d823c0e4?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1000",
-  train: "https://images.unsplash.com/photo-1747449010102-3a2371081871?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1000",
-  city: "https://images.unsplash.com/photo-1761292421196-362ca7eeee66?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1200",
+  hero: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&q=82&w=1800",
+  tokyo: "https://images.unsplash.com/photo-1606044466411-207a9a49711f?auto=format&fit=crop&q=80&w=1400",
+  sakura: "https://images.unsplash.com/photo-1542931287-023b922fa89b?auto=format&fit=crop&q=80&w=1200",
+  campus: "https://images.unsplash.com/photo-1747581607991-c8b6aed9ec45?auto=format&fit=crop&q=80&w=1200",
+  study: "https://images.unsplash.com/photo-1763890965393-1cea435581ab?auto=format&fit=crop&q=80&w=1200",
+  group: "https://images.unsplash.com/photo-1758270704524-596810e891b5?auto=format&fit=crop&q=80&w=1200",
+  student: "https://images.unsplash.com/photo-1763890965405-a376a73dc8ed?auto=format&fit=crop&q=80&w=900",
+  student2: "https://images.unsplash.com/photo-1770235621081-030607a06cee?auto=format&fit=crop&q=80&w=900",
+  station: "https://images.unsplash.com/photo-1745666890351-f405d823c0e4?auto=format&fit=crop&q=80&w=1000",
+  train: "https://images.unsplash.com/photo-1747449010102-3a2371081871?auto=format&fit=crop&q=80&w=1000",
+  city: "https://images.unsplash.com/photo-1761292421196-362ca7eeee66?auto=format&fit=crop&q=80&w=1200",
 } as const;
 
 export const NAV_ITEMS: readonly [label: string, href: string][] = [

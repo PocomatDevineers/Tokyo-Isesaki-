@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -46,7 +47,14 @@ export default function HomePage() {
     <>
       <section className="home-hero">
         <div className="hero-image">
-          <img src={IMAGES.hero} alt="Tokyo skyline glowing at blue hour" />
+          <Image
+            src={IMAGES.hero}
+            alt="Tokyo skyline glowing at blue hour"
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
+          />
           <div className="hero-overlay" />
         </div>
         <div className="hero-sun" />
@@ -72,8 +80,22 @@ export default function HomePage() {
           </div>
           <div className="hero-trust">
             <div className="avatar-stack">
-              <img src={IMAGES.student} alt="" />
-              <img src={IMAGES.student2} alt="" />
+              <Image
+                src={IMAGES.student}
+                alt=""
+                width={40}
+                height={40}
+                loading="eager"
+                sizes="40px"
+              />
+              <Image
+                src={IMAGES.student2}
+                alt=""
+                width={40}
+                height={40}
+                loading="eager"
+                sizes="40px"
+              />
               <span>500+</span>
             </div>
             <p>
@@ -132,11 +154,21 @@ export default function HomePage() {
       <section className="section">
         <div className="container split-layout">
           <div className="image-composition">
-            <img className="main-image" src={IMAGES.tokyo} alt="Tokyo skyline" />
-            <img
+            <Image
+              className="main-image"
+              src={IMAGES.tokyo}
+              alt="Tokyo skyline"
+              width={800}
+              height={600}
+              sizes="(max-width: 760px) 100vw, 540px"
+            />
+            <Image
               className="floating-image"
               src={IMAGES.sakura}
               alt="Cherry blossoms"
+              width={480}
+              height={320}
+              sizes="(max-width: 760px) 42vw, 240px"
             />
             <div className="vertical-japanese">日本で学ぶ</div>
           </div>
@@ -180,7 +212,12 @@ export default function HomePage() {
           <div className="destination-row">
             {POPULAR_DESTINATIONS.map(([name, img, tag], i) => (
               <article className="destination-card" key={name}>
-                <img src={img} alt={name} />
+                <Image
+                  src={img}
+                  alt={name}
+                  fill
+                  sizes="(max-width: 760px) 100vw, (max-width: 1240px) 230px, 240px"
+                />
                 <div>
                   <span>0{i + 1}</span>
                   <h3>{name}</h3>
@@ -204,7 +241,12 @@ export default function HomePage() {
             {PATHWAYS.map(([title, text, img, time]) => (
               <article className="image-card" key={title}>
                 <div className="image-wrap">
-                  <img src={img} alt={title} />
+                  <Image
+                    src={img}
+                    alt=""
+                    fill
+                    sizes="(max-width: 760px) 100vw, (max-width: 1240px) 50vw, 280px"
+                  />
                   <span className="duration">
                     <Clock3 size={14} />
                     {time}
@@ -310,7 +352,13 @@ export default function HomePage() {
               easier.”
             </blockquote>
             <div className="student-meta">
-              <img src={IMAGES.student2} alt="Aarati Shrestha" />
+              <Image
+                src={IMAGES.student2}
+                alt="Aarati Shrestha"
+                width={50}
+                height={50}
+                sizes="50px"
+              />
               <div>
                 <strong>Aarati Shrestha</strong>
                 <span>Japanese Language Program · Tokyo</span>
@@ -321,7 +369,13 @@ export default function HomePage() {
             </ButtonLink>
           </div>
           <div className="testimonial-photo">
-            <img src={IMAGES.student2} alt="Student in Japan" />
+            <Image
+              src={IMAGES.student2}
+              alt="Student in Japan"
+              width={720}
+              height={840}
+              sizes="(max-width: 960px) 100vw, 480px"
+            />
             <div className="quote-badge">
               <Star fill="currentColor" />
               <span>
@@ -344,19 +398,39 @@ export default function HomePage() {
           />
           <div className="life-collage">
             <figure className="large">
-              <img src={IMAGES.station} alt="Japan transport" />
+              <Image
+                src={IMAGES.station}
+                alt="Japan transport"
+                fill
+                sizes="(max-width: 760px) 100vw, 450px"
+              />
               <figcaption>Connected cities</figcaption>
             </figure>
             <figure>
-              <img src={IMAGES.study} alt="Student studying" />
+              <Image
+                src={IMAGES.study}
+                alt="Student studying"
+                fill
+                sizes="(max-width: 760px) 50vw, 360px"
+              />
               <figcaption>Focused learning</figcaption>
             </figure>
             <figure>
-              <img src={IMAGES.sakura} alt="Cherry blossoms" />
+              <Image
+                src={IMAGES.sakura}
+                alt="Cherry blossoms"
+                fill
+                sizes="(max-width: 760px) 50vw, 360px"
+              />
               <figcaption>Culture &amp; seasons</figcaption>
             </figure>
             <figure className="wide">
-              <img src={IMAGES.train} alt="Japan train" />
+              <Image
+                src={IMAGES.train}
+                alt="Japan train"
+                fill
+                sizes="(max-width: 760px) 100vw, 720px"
+              />
               <figcaption>Explore Japan</figcaption>
             </figure>
           </div>

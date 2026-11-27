@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { getBreadcrumbJsonLd } from "@/lib/seo";
 import { IMAGES, type ArticleTuple } from "./site-data";
 
 export function ButtonLink({
@@ -34,7 +36,9 @@ export function SectionTitle({
   light?: boolean;
 }) {
   return (
-    <div className={`section-title ${center ? "center" : ""} ${light ? "light" : ""}`}>
+    <div
+      className={`section-title ${center ? "center" : ""} ${light ? "light" : ""}`}
+    >
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <h2>{title}</h2>
       {text && <p>{text}</p>}
@@ -47,15 +51,34 @@ export function PageHero({
   title,
   text,
   image = IMAGES.tokyo,
+  path,
 }: {
   eyebrow: string;
   title: string;
   text: string;
   image?: string;
+  path?: string;
 }) {
+  const breadcrumbJsonLd = path
+    ? JSON.stringify(getBreadcrumbJsonLd(eyebrow, path))
+    : null;
+
   return (
     <section className="page-hero">
-      <img src={image} alt="" />
+      {breadcrumbJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+        />
+      )}
+      <Image
+        src={image}
+        alt=""
+        fill
+        loading="eager"
+        fetchPriority="high"
+        sizes="100vw"
+      />
       <div className="page-hero-overlay" />
       <div className="sun-disc" />
       <span className="page-hero-jp" aria-hidden="true">
@@ -65,11 +88,11 @@ export function PageHero({
         <span className="eyebrow light-pill">{eyebrow}</span>
         <h1>{title}</h1>
         <p>{text}</p>
-        <div className="breadcrumbs">
+        <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
-          <ChevronRight size={15} />
-          <span>{eyebrow}</span>
-        </div>
+          <ChevronRight size={15} aria-hidden="true" />
+          <span aria-current="page">{eyebrow}</span>
+        </nav>
       </div>
     </section>
   );
@@ -107,7 +130,12 @@ export function ArticleCard({
   return (
     <article className="article-card">
       <div className="image-wrap">
-        <img src={img} alt="" />
+        <Image
+          src={img}
+          alt=""
+          fill
+          sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 380px"
+        />
         <span>{cat}</span>
       </div>
       <div className="card-body">

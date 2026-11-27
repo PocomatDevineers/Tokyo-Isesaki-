@@ -9,10 +9,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Student Portal",
-};
+  description: "Tokyo Isesaki student application progress dashboard.",
+  path: "/portal",
+  noIndex: true,
+});
 
 const PORTAL_CARDS: readonly [LucideIcon, string, string, string][] = [
   [FileCheck2, "Application Status", "Institution review", "60%"],

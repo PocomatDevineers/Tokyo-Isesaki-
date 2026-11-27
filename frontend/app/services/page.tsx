@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { IMAGES, SERVICES } from "@/components/site-data";
@@ -8,10 +9,14 @@ import {
   PageHero,
   SectionTitle,
 } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Services — Japanese Language & Visa Guidance",
+  description:
+    "Explore end-to-end Japan study and work counselling, JLPT/NAT Japanese language classes in Pokhara, school selection, COE documentation, visa preparation, and arrival support.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
@@ -21,6 +26,7 @@ export default function ServicesPage() {
         title="Complete support for your Japan journey."
         text="Expert guidance, careful preparation and personal support—before, during and after your application."
         image={IMAGES.campus}
+        path="/services"
       />
       <section className="section">
         <div className="container">
@@ -51,10 +57,13 @@ export default function ServicesPage() {
       </section>
       <section className="section cream-section">
         <div className="container split-layout">
-          <img
+          <Image
             className="rounded-media"
             src={IMAGES.group}
             alt="Students receiving guidance"
+            width={800}
+            height={600}
+            sizes="(max-width: 760px) 100vw, 560px"
           />
           <div>
             <SectionTitle

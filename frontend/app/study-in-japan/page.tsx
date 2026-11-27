@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   Award,
   BriefcaseBusiness,
@@ -13,10 +14,14 @@ import {
 } from "lucide-react";
 import { DESTINATIONS, IMAGES } from "@/components/site-data";
 import { CtaBand, PageHero, SectionTitle } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Study in Japan",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Study in Japan Guide from Nepal",
+  description:
+    "Complete guide to studying in Japan from Nepal: education pathways, top student cities (Tokyo, Osaka, Kyoto, Nagoya, Fukuoka), tuition, scholarships, part-time work, and COE timeline.",
+  path: "/study-in-japan",
+});
 
 const INFO_ITEMS: readonly [LucideIcon, string, string][] = [
   [
@@ -67,6 +72,7 @@ export default function StudyJapanPage() {
         eyebrow="Study in Japan"
         title="Learn globally. Live boldly. Build your future."
         text="A complete guide to the education, destinations, costs and opportunities awaiting international students in Japan."
+        path="/study-in-japan"
       />
       <section className="section">
         <div className="container split-layout">
@@ -92,10 +98,13 @@ export default function StudyJapanPage() {
               ))}
             </div>
           </div>
-          <img
+          <Image
             className="rounded-media"
             src={IMAGES.sakura}
             alt="Japan in cherry blossom season"
+            width={800}
+            height={600}
+            sizes="(max-width: 760px) 100vw, 560px"
           />
         </div>
       </section>
@@ -134,7 +143,12 @@ export default function StudyJapanPage() {
           <div className="destination-grid">
             {DESTINATIONS.map(([name, text, img]) => (
               <article className="city-card" key={name}>
-                <img src={img} alt={name} />
+                <Image
+                  src={img}
+                  alt={name}
+                  fill
+                  sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 380px"
+                />
                 <div>
                   <span>
                     <MapPin size={14} /> Japan

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   CalendarDays,
   CircleDollarSign,
@@ -9,10 +10,14 @@ import {
 import { EnquiryForm, type Field } from "@/components/enquiry-form";
 import { IMAGES } from "@/components/site-data";
 import { PageHero, SectionTitle } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Free Counselling",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Book Free Japan Study Counselling",
+  description:
+    "Book a free 1-on-1 Japan study or work counselling session in Pokhara to plan Japanese language classes, school admissions, COE documents, and visa preparation.",
+  path: "/counselling",
+});
 
 const BOOKING_FIELDS: Field[] = [
   { label: "Full Name" },
@@ -68,6 +73,7 @@ export default function BookingPage() {
         title="Book your free counselling session."
         text="A personal, no-pressure conversation to understand your goals and help you find the right next step."
         image={IMAGES.study}
+        path="/counselling"
       />
       <section className="section">
         <div className="container booking-layout">
@@ -88,7 +94,13 @@ export default function BookingPage() {
               ))}
             </div>
             <div className="counsellor-note">
-              <img src={IMAGES.student2} alt="Counsellor" />
+              <Image
+                src={IMAGES.student2}
+                alt="Counsellor"
+                width={52}
+                height={52}
+                sizes="52px"
+              />
               <div>
                 <strong>Not sure what to ask?</strong>
                 <p>
