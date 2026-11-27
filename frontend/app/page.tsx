@@ -55,14 +55,14 @@ export default function HomePage() {
         </span>
         <div className="container hero-content">
           <span className="eyebrow light-pill">
-            Japanese Education &amp; Consultancy
+            MOEST 2082/83 Registered · Reg. No. 899
           </span>
           <h1>
             Your journey to <span>Japan</span> starts here.
           </h1>
           <p>
-            Study in Japan with trusted guidance, expert counselling and
-            complete application support from Nepal.
+            Japanese language teaching and trusted Japan study &amp; work
+            counselling at New Road, Pokhara—guiding you from Nepal to Japan.
           </p>
           <div className="button-row">
             <ButtonLink>Get Free Counselling</ButtonLink>
@@ -79,15 +79,15 @@ export default function HomePage() {
             <p>
               <strong>Helping Nepali students</strong>
               <br />
-              turn Japan study dreams into reality.
+              turn Japan study &amp; career dreams into reality.
             </p>
           </div>
         </div>
         <div className="hero-note">
           <BadgeCheck />
           <div>
-            <strong>Trusted support, every step</strong>
-            <small>From first counselling to arrival</small>
+            <strong>MOEST 2082/83 Registered</strong>
+            <small>Reg. No. 899 · Pokhara, Nepal</small>
           </div>
         </div>
       </section>
@@ -107,7 +107,7 @@ export default function HomePage() {
         <div className="container">
           <SectionTitle
             center
-            eyebrow="Why Tokyo Ishashaki"
+            eyebrow="Why Tokyo Isesaki"
             title="Guidance that goes beyond applications"
             text="A knowledgeable, caring team and a clear process help you make every decision with confidence."
           />
@@ -305,7 +305,7 @@ export default function HomePage() {
               text="Real students, determined journeys and support that made the next step possible."
             />
             <blockquote>
-              “Tokyo Ishashaki guided me through every step of my application.
+              “Tokyo Isesaki guided me through every step of my application.
               Their counselling and documentation support made my journey much
               easier.”
             </blockquote>
@@ -368,7 +368,7 @@ export default function HomePage() {
           <div className="title-row">
             <SectionTitle
               eyebrow="Insights & guidance"
-              title="Latest from Tokyo Ishashaki"
+              title="Latest from Tokyo Isesaki"
               text="Practical, honest information to help you plan well."
             />
             <ButtonLink to="/blog" variant="secondary">

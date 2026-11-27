@@ -48,20 +48,21 @@ export default function AboutPage() {
         <div className="container split-layout">
           <div>
             <SectionTitle
-              eyebrow="Our story"
+              eyebrow="Overview & Registration"
               title="Built around one belief: good guidance changes lives."
-              text="Tokyo Ishashaki was created to give students and families in Nepal a more transparent, thoughtful way to explore education in Japan."
+              text="Tokyo Isesaki International Education Foundation Pvt. Ltd. is a MOEST 2082/83 registered institution (Reg. No. 899) located Near Baby Land, Ward 9, New Road, Pokhara, Gandaki Province 33700."
             />
             <p className="lead-copy">
-              We listen, explain your options honestly and help you build a plan
-              you can believe in—from your first question to your first day in
-              Japan.
+              Specialising in Japanese language teaching and Japan study &amp;
+              work counselling, we stay open Sunday–Friday from 6:00 AM to 6:00
+              PM so students and families in Pokhara receive transparent,
+              dependable guidance at every stage.
             </p>
             <div className="value-pills">
-              <span>Student-first</span>
-              <span>Transparent</span>
-              <span>Responsible</span>
-              <span>Japan-focused</span>
+              <span>MOEST 2082/83 · Reg. No. 899</span>
+              <span>Japanese Language Teaching</span>
+              <span>Study &amp; Work Counselling</span>
+              <span>New Road, Pokhara</span>
             </div>
           </div>
           <div className="image-composition">

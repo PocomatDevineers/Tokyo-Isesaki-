@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Clock3, FileText, MapPin, MessageCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Clock3,
+  FileText,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
 import { EnquiryForm, type Field } from "@/components/enquiry-form";
 import { IMAGES } from "@/components/site-data";
 import { ButtonLink, PageHero, SectionTitle } from "@/components/ui";
@@ -13,8 +20,14 @@ const CONTACT_FIELDS: Field[] = [
   { label: "Email", type: "email" },
   { label: "Phone Number", type: "tel" },
   {
-    label: "Preferred Study Level",
-    options: ["+2 / Language", "Bachelor's", "Master's", "Vocational"],
+    label: "Preferred Pathway",
+    options: [
+      "+2 / Japanese Language",
+      "Bachelor's",
+      "Master's",
+      "Vocational",
+      "Japan Work / SSW",
+    ],
   },
   {
     label: "Interested Course",
@@ -35,7 +48,7 @@ const CONTACT_FIELDS: Field[] = [
     label: "Message",
     type: "textarea",
     wide: true,
-    placeholder: "Tell us about your study goals",
+    placeholder: "Tell us about your study or work goals in Japan",
   },
 ];
 
@@ -45,44 +58,80 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact Us"
         title="Let's talk about your future in Japan."
-        text="Ask a question, visit our office or send an enquiry. Our team is here to help you understand your options."
+        text="Visit our New Road, Pokhara office, call us directly or send an enquiry for Japanese language classes and Japan study/work counselling."
         image={IMAGES.group}
       />
       <section className="section">
         <div className="container contact-layout">
           <aside>
             <SectionTitle
-              eyebrow="Get in touch"
+              eyebrow="Overview & Contact Details"
               title="Good plans begin with a conversation."
-              text="Speak with our team for clear, personal guidance—without pressure."
+              text="Tokyo Isesaki International Education Foundation Pvt. Ltd. provides Japanese language teaching and Japan study/work counselling in Pokhara."
             />
             <div className="contact-cards">
-              <article>
+              <article className="wide">
                 <MapPin />
                 <div>
-                  <strong>Visit our office</strong>
-                  <span>Mahendrapool, Pokhara, Nepal</span>
+                  <strong>Address</strong>
+                  <span>
+                    Near Baby Land, Ward 9, New Road, Pokhara, Gandaki Province
+                    33700
+                  </span>
                 </div>
               </article>
               <article>
                 <MessageCircle />
                 <div>
-                  <strong>Call us</strong>
-                  <span>+977 01 400 0000</span>
+                  <strong>Phone</strong>
+                  <span>
+                    <a href="tel:+97761577526">+977 61-577526</a> /{" "}
+                    <a href="tel:+9779846574759">+977 984-6574759</a>
+                  </span>
                 </div>
               </article>
               <article>
                 <FileText />
                 <div>
-                  <strong>Email us</strong>
-                  <span>hello@tokyoishashaki.com</span>
+                  <strong>Email</strong>
+                  <span>
+                    <a href="mailto:tokyoisesaki88@gmail.com">
+                      tokyoisesaki88@gmail.com
+                    </a>
+                  </span>
                 </div>
               </article>
-              <article>
+              <article className="wide">
                 <Clock3 />
                 <div>
-                  <strong>Office hours</strong>
-                  <span>Sunday–Friday, 9:30–5:30</span>
+                  <strong>Hours</strong>
+                  <span>Sunday–Friday, 6:00 AM – 6:00 PM</span>
+                </div>
+              </article>
+              <article className="wide">
+                <BadgeCheck />
+                <div>
+                  <strong>Registration &amp; Services</strong>
+                  <span>
+                    MOEST 2082/83 registered (Reg. No. 899) · Japanese language
+                    teaching and Japan study/work counselling.
+                  </span>
+                  <div className="contact-ext-links">
+                    <a
+                      href="https://www.facebook.com/p/Tokyo-isesaki-International-education-foundation-100041318187193/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Facebook Page <ArrowUpRight size={13} />
+                    </a>
+                    <a
+                      href="https://www.bestforstudies.com/consultancy/tokyo-isesaki-international-education-foundation-pvt-ltd"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Best For Studies Listing <ArrowUpRight size={13} />
+                    </a>
+                  </div>
                 </div>
               </article>
             </div>
@@ -102,8 +151,10 @@ export default function ContactPage() {
         <div className="map-lines" />
         <div className="map-pin">
           <MapPin />
-          <strong>Tokyo Ishashaki</strong>
-          <span>Mahendrapool, Pokhara, Nepal</span>
+          <strong>Tokyo Isesaki International Education Foundation</strong>
+          <span>
+            Near Baby Land, Ward 9, New Road, Pokhara, Gandaki Province 33700
+          </span>
         </div>
       </section>
     </>

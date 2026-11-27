@@ -25,17 +25,25 @@ const BOOKING_FIELDS: Field[] = [
   {
     label: "Interested Program",
     options: [
-      "Japanese Language",
+      "Japanese Language Classes",
       "Vocational",
       "Undergraduate",
       "Graduate",
+      "Japan Work / SSW Counselling",
       "Not sure yet",
     ],
   },
   { label: "Preferred Date", type: "date" },
   {
-    label: "Preferred Time",
-    options: ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM"],
+    label: "Preferred Time (Sun–Fri, 6 AM – 6 PM)",
+    options: [
+      "7:00 AM",
+      "9:00 AM",
+      "11:00 AM",
+      "1:00 PM",
+      "3:00 PM",
+      "5:00 PM",
+    ],
   },
   {
     label: "Message",

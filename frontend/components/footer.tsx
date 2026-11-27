@@ -39,11 +39,17 @@ export function Footer() {
         <div className="footer-brand">
           <Logo light />
           <p>
-            Guiding ambitious Nepali students toward trusted education pathways
-            and a confident future in Japan.
+            Tokyo Isesaki International Education Foundation Pvt. Ltd. — MOEST
+            2082/83 registered (Reg. No. 899) offering Japanese language
+            teaching and Japan study &amp; work counselling in Pokhara.
           </p>
           <div className="socials">
-            <a href="#" aria-label="Facebook">
+            <a
+              href="https://www.facebook.com/p/Tokyo-isesaki-International-education-foundation-100041318187193/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
               <AtSign />
             </a>
             <a href="#" aria-label="Instagram">
@@ -61,10 +67,10 @@ export function Footer() {
         <FooterLinks
           title="Our Services"
           items={[
-            ["Student Counselling", "/services"],
+            ["Japanese Language Teaching", "/services"],
+            ["Study & Work Counselling", "/services"],
             ["Application Support", "/services"],
             ["Visa Assistance", "/services"],
-            ["Language Guidance", "/services"],
             ["Scholarships", "/services"],
             ["Pre-Departure", "/services"],
           ]}
@@ -72,16 +78,24 @@ export function Footer() {
         <div className="footer-col">
           <h3>Visit Our Office</h3>
           <p>
-            <MapPin /> Mahendrapool, Pokhara, Nepal
+            <MapPin /> Near Baby Land, Ward 9, New Road, Pokhara, Gandaki
+            Province 33700
           </p>
           <p>
-            <Phone /> +977 01 400 0000
+            <Phone />{" "}
+            <span>
+              <a href="tel:+97761577526">+977 61-577526</a> /{" "}
+              <a href="tel:+9779846574759">+977 984-6574759</a>
+            </span>
           </p>
           <p>
-            <Mail /> hello@tokyoishashaki.com
+            <Mail />{" "}
+            <a href="mailto:tokyoisesaki88@gmail.com">
+              tokyoisesaki88@gmail.com
+            </a>
           </p>
           <p>
-            <Clock3 /> Sun–Fri, 9:30 AM–5:30 PM
+            <Clock3 /> Sunday–Friday, 6:00 AM – 6:00 PM
           </p>
           <Link href="/counselling" className="footer-cta">
             Book an appointment <ArrowRight size={16} />
@@ -89,8 +103,25 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 Tokyo Ishashaki. All Rights Reserved.</span>
+        <span>
+          © 2026 Tokyo Isesaki International Education Foundation Pvt. Ltd.
+          (MOEST 2082/83 Reg. No. 899). All Rights Reserved.
+        </span>
         <div>
+          <a
+            href="https://www.facebook.com/p/Tokyo-isesaki-International-education-foundation-100041318187193/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook Page
+          </a>
+          <a
+            href="https://www.bestforstudies.com/consultancy/tokyo-isesaki-international-education-foundation-pvt-ltd"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Best For Studies
+          </a>
           <a href="#">Privacy Policy</a>
           <a href="#">Terms &amp; Conditions</a>
         </div>

@@ -5,11 +5,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Tokyo Ishashaki | Japanese Education & Consultancy",
-    template: "%s | Tokyo Ishashaki",
+    default: "Tokyo Isesaki | International Education Foundation",
+    template: "%s | Tokyo Isesaki",
   },
   description:
-    "Tokyo Ishashaki provides trusted Japanese education counselling, application and visa guidance for students in Nepal.",
+    "Tokyo Isesaki International Education Foundation Pvt. Ltd. (MOEST 2082/83 Reg. No. 899) in New Road, Pokhara provides Japanese language teaching and Japan study and work counselling.",
 };
 
 export const viewport: Viewport = {

@@ -31,7 +31,7 @@ export default function LoginPage() {
           <p>Sign in to access your student portal.</p>
           <LoginForm />
           <p className="create-account">
-            New to Tokyo Ishashaki? <a href="#">Create account</a>
+            New to Tokyo Isesaki? <a href="#">Create account</a>
           </p>
         </div>
       </div>

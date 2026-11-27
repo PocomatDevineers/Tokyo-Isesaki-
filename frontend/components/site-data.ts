@@ -43,13 +43,13 @@ export const NAV_ITEMS: readonly [label: string, href: string][] = [
 export type ServiceTuple = readonly [Icon: LucideIcon, title: string, description: string];
 
 export const SERVICES: readonly ServiceTuple[] = [
-  [MessageCircle, "Career & Education Counselling", "One-to-one guidance that aligns your education, interests and long-term career goals."],
+  [MessageCircle, "Japan Study & Work Counselling", "One-to-one guidance aligning your education, language level and career or study goals in Japan."],
+  [Languages, "Japanese Language Teaching", "Structured Japanese language classes in Pokhara (Sun–Fri, 6:00 AM – 6:00 PM) for JLPT, NAT and admissions."],
   [BookOpen, "Course Selection", "Compare pathways and choose a program that fits your background and ambitions."],
   [Building2, "School Selection", "Shortlist institutions based on location, fees, intake and entry requirements."],
   [FileCheck2, "Application Processing", "Careful application preparation, review and institution coordination."],
   [FileText, "Documentation Support", "A clear checklist and expert review so your documents are accurate and complete."],
-  [Languages, "Japanese Language Guidance", "Language pathways, preparation resources and practical study planning."],
-  [ShieldCheck, "Visa Documentation Guidance", "Step-by-step support to prepare confidently for your student visa process."],
+  [ShieldCheck, "Visa Documentation Guidance", "Step-by-step support to prepare confidently for your Japan study or work visa process."],
   [Award, "Scholarship Information", "Explore scholarship opportunities and understand eligibility and deadlines."],
   [WalletCards, "Financial Guidance", "Plan tuition, living costs and required financial documentation responsibly."],
   [Plane, "Pre-Departure Orientation", "Culture, travel, safety and study-life preparation before you leave Nepal."],

@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
+  BadgeCheck,
   ChevronRight,
+  Clock3,
   Mail,
   MapPin,
   Menu,
@@ -20,14 +22,14 @@ export function Logo({ light = false }: { light?: boolean }) {
     <Link
       href="/"
       className={`logo ${light ? "logo-light" : ""}`}
-      aria-label="Tokyo Ishashaki home"
+      aria-label="Tokyo Isesaki home"
     >
       <span className="logo-mark">
         <span>日</span>
       </span>
       <span className="logo-copy">
-        <strong>Tokyo Ishashaki</strong>
-        <small>Japanese Education &amp; Consultancy</small>
+        <strong>Tokyo Isesaki</strong>
+        <small>International Education Foundation</small>
       </span>
     </Link>
   );
@@ -45,20 +47,41 @@ function HeaderBar({ pathname }: { pathname: string }) {
 
   return (
     <>
-      <div className="topbar">
+      <div className="topbar" role="region" aria-label="Contact and registration details">
         <div className="container topbar-inner">
-          <span>
-            <MapPin size={14} /> Mahendrapool, Pokhara, Nepal
+          <div className="topbar-left">
+            <span className="topbar-item topbar-address">
+              <MapPin size={13} /> Near Baby Land, Ward 9, New Road, Pokhara
+            </span>
+            <span className="topbar-divider topbar-hours" aria-hidden="true" />
+            <span className="topbar-item topbar-hours">
+              <Clock3 size={13} /> Sun–Fri, 6:00 AM – 6:00 PM
+            </span>
+          </div>
+          <span className="topbar-badge">
+            <BadgeCheck size={13} /> MOEST 2082/83 · Reg. No. 899
           </span>
-          <span className="topbar-message">
-            Your trusted pathway from Nepal to Japan
-          </span>
-          <div>
-            <a href="tel:+977014000000">
-              <Phone size={14} /> +977 01 400 0000
+          <div className="topbar-right">
+            <span className="topbar-item">
+              <Phone size={13} />
+              <a href="tel:+97761577526">+977 61-577526</a>
+              <span className="topbar-phone-alt">
+                {" "}/ <a href="tel:+9779846574759">+977 984-6574759</a>
+              </span>
+            </span>
+            <a
+              href="mailto:tokyoisesaki88@gmail.com"
+              className="topbar-item topbar-email"
+            >
+              <Mail size={13} /> tokyoisesaki88@gmail.com
             </a>
-            <a href="mailto:hello@tokyoishashaki.com">
-              <Mail size={14} /> hello@tokyoishashaki.com
+            <a
+              href="https://www.facebook.com/p/Tokyo-isesaki-International-education-foundation-100041318187193/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="topbar-social"
+            >
+              Facebook
             </a>
           </div>
         </div>
