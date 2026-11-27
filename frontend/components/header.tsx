@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -38,6 +38,20 @@ export function Logo({ light = false }: { light?: boolean }) {
 function HeaderBar({ pathname }: { pathname: string }) {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const open = openForPath === pathname && openForPath !== null;
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Let keyboard users close the menu with Escape and return focus to the toggle.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenForPath(null);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const isActive = (href: string) => {
     if (!pathname) return false;
@@ -110,15 +124,23 @@ function HeaderBar({ pathname }: { pathname: string }) {
             </Link>
           </div>
           <button
+            ref={menuButtonRef}
+            type="button"
             className="menu-button"
             onClick={() => setOpenForPath(open ? null : pathname)}
-            aria-label="Toggle navigation"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X /> : <Menu />}
           </button>
         </div>
         {open && (
-          <nav className="mobile-nav">
+          <nav
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label="Mobile navigation"
+          >
             {NAV_ITEMS.map(([label, href]) => (
               <Link
                 key={href}
@@ -130,12 +152,21 @@ function HeaderBar({ pathname }: { pathname: string }) {
                 <ChevronRight size={16} />
               </Link>
             ))}
-            <Link href="/login" onClick={() => setOpenForPath(null)}>
+            {/*
+              Portal + counselling links are only needed in the menu on phones.
+              From 761px up, .header-actions already shows them in the header bar,
+              so CSS hides these copies (.mobile-nav-extra) to avoid duplicates.
+            */}
+            <Link
+              href="/login"
+              className="mobile-nav-extra"
+              onClick={() => setOpenForPath(null)}
+            >
               Student Portal <UserRound size={16} />
             </Link>
             <Link
               href="/counselling"
-              className="btn btn-primary"
+              className="btn btn-primary mobile-nav-extra"
               onClick={() => setOpenForPath(null)}
             >
               Get Free Counselling

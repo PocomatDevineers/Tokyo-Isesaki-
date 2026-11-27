@@ -156,3 +156,136 @@ linear-gradient(125deg,#9f0b25,var(--red) 55%,#e63946)}
   .section-title .eyebrow{padding-left:29px}
   .section-title .eyebrow:before{width:19px}
 }
+
+
+/* ==========================================================================
+   Responsive layer
+   --------------------------------------------------------------------------
+   Everything below is scoped to tablet/phone widths, so the desktop layout
+   (above 1240px) is unchanged. Breakpoints used across the site:
+     ≤1240px   small laptops & tablets landscape (hamburger menu appears)
+     761–1024  tablets
+     761–960   tablet portrait: two-column content layouts stack
+     ≤760px    phones
+     ≤380px    small phones
+   ========================================================================== */
+
+/* Bug fix (all widths): ".card-body a" link styles overrode the button colour,
+   leaving red text on the navy "View details" buttons in school cards. */
+.card-body a.btn-secondary{color:#fff}
+
+/* Navigation ------------------------------------------------------------- */
+
+/* From 761px up the header bar already shows Portal + Free Counselling
+   (.header-actions), so the copies inside the dropdown menu are hidden. */
+@media (min-width:761px){
+  .mobile-nav>a.mobile-nav-extra{display:none}
+}
+
+@media (max-width:1240px){
+  /* Keep the whole menu reachable on short screens (e.g. phones in landscape). */
+  .mobile-nav{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);overflow-y:auto;overscroll-behavior:contain}
+  /* Decorative vertical text sat partly outside the screen at these widths. */
+  .vertical-japanese{display:none}
+  /* Swipeable destination cards snap into place instead of stopping mid-card. */
+  .destination-row{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .destination-card{scroll-snap-align:start}
+}
+
+/* Tablet: menu opens as a compact panel under the toggle, not full width. */
+@media (min-width:761px) and (max-width:1240px){
+  .mobile-nav{left:auto;width:min(360px,calc(100% - 40px))}
+}
+
+/* Tablets (761–1024px) ---------------------------------------------------- */
+@media (min-width:761px) and (max-width:1024px){
+  .split-layout{gap:48px}
+  .story-card{gap:40px}
+  .testimonial-grid{gap:48px}
+  .feature-grid.four{grid-template-columns:repeat(2,1fr)}
+  .portal-cards{grid-template-columns:repeat(2,1fr)}
+  .mission-grid article{padding:28px}
+  .featured-article>div{padding:36px}
+  /* Footer: brand on its own row, three link columns underneath. */
+  .footer-grid{grid-template-columns:repeat(3,1fr);gap:40px 30px}
+  .footer-brand{grid-column:1/-1}
+  .footer-brand>p{max-width:560px}
+  .footer-bottom{flex-direction:column;gap:12px}
+  .footer-bottom div{flex-wrap:wrap;gap:8px 20px}
+}
+
+/* Tablet portrait (761–960px): two-column content becomes one column -------- */
+@media (min-width:761px) and (max-width:960px){
+  /* Top bar ran past the right edge at 768–820px. */
+  .topbar-left{display:none}
+  .hero-route{display:none}
+  .feature-grid,.services-page-grid,.info-grid,.destination-grid,.school-grid,.course-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-layout,.booking-layout{grid-template-columns:1fr;gap:45px}
+  .portal-main{grid-template-columns:1fr}
+  .featured-article{grid-template-columns:1fr}
+  .featured-article>img{height:320px}
+  .testimonial-grid{grid-template-columns:1fr}
+  .testimonial-photo{height:420px}
+  .quote-badge{left:16px}
+  .auth-section{grid-template-columns:1fr;min-height:0}
+  .auth-image{height:380px}
+  .auth-panel{padding:56px 40px}
+  .cta-inner{display:block}
+  .cta-inner .button-row{margin-top:25px}
+  .contact-cards strong,.contact-cards span{font-size:13px}
+}
+
+/* Phones (≤760px) --------------------------------------------------------- */
+@media (max-width:760px){
+  /* Heroes grow with their content instead of clipping it (fixed heights cut
+     off the top of long titles on narrow phones). */
+  .home-hero{height:auto;min-height:720px}
+  .page-hero{height:auto;min-height:445px;padding:56px 0}
+  .breadcrumbs{flex-wrap:wrap}
+  /* Avatar group was being squashed into the text beside it on narrow phones. */
+  .avatar-stack{flex:none}
+  .blog-toolbar .search-field input{width:100%}
+
+  /* 16px inputs stop iOS Safari from zooming the page when a field is tapped. */
+  .filter-panel input,.filter-panel select,.results-head select{font-size:16px}
+  .filter-panel label>span{font-size:11px}
+
+  /* Readable contact details. */
+  .contact-cards strong{font-size:13px}
+  .contact-cards span{font-size:13px}
+  .contact-ext-links a{font-size:12px;padding-block:4px}
+  .map-pin{max-width:calc(100% - 28px)}
+
+  /* Larger tap targets for inline card links (≥28px tall). */
+  .feature-card a,.card-body a:not(.btn),.service-detail a,.partner-card a{padding-block:4px}
+
+  /* Small informational text raised to a readable size. */
+  .school-meta span{font-size:12px}
+  .journey-mini span{font-size:12px}
+  .journey-mini small{font-size:11px}
+  .portal-cards>article>span{font-size:12px}
+  .portal-cards a{font-size:12px;padding-block:4px}
+  .back-link{display:inline-block;padding-block:6px}
+  .appointment div{font-size:12px}
+  .notification{font-size:13px}
+  .progress-list small{font-size:11px}
+
+  /* Footer: comfortable link spacing and wrapping legal links. */
+  .footer-col{gap:0}
+  .footer-col>a{padding:5px 0;font-size:13px}
+  .footer-col p{font-size:13px;margin-bottom:8px}
+  .footer-col h3{margin-bottom:10px}
+  .footer-bottom{font-size:11px}
+  .footer-bottom div{flex-wrap:wrap;gap:4px 18px}
+  .footer-bottom div a{padding:5px 0;font-size:12px}
+}
+
+/* Small phones (≤380px) --------------------------------------------------- */
+@media (max-width:380px){
+  .page-hero h1{font-size:34px;letter-spacing:-1.2px}
+  .section-title h2{font-size:28px}
+  .hero-content h1{font-size:38px}
+  .hero-content .eyebrow{letter-spacing:1px}
+  .cta-inner h2{font-size:29px}
+  .form-card{padding:22px 18px}
+}
