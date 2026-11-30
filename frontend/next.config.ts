@@ -4,9 +4,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  experimental: {
+    experimental: {
     agentFeedback: true,
     optimizePackageImports: ["lucide-react"],
+    // Put CSS inside the HTML <head> so the browser can draw the page without
+    // waiting for a separate CSS download (faster first load on mobile data).
+    inlineCss: true,
   },
   cacheComponents: true,
   // The counselling page was merged into Contact; keep old links and search results working.
