@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { EnquiryForm, type Field } from "@/components/enquiry-form";
 import { IMAGES } from "@/components/site-data";
-import { ButtonLink, PageHero, SectionTitle } from "@/components/ui";
+import { PageHero, SectionTitle } from "@/components/ui";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -140,7 +140,6 @@ export default function ContactPage() {
                 </div>
               </article>
             </div>
-            <ButtonLink>Book Free Counselling</ButtonLink>
           </aside>
           <div className="form-card">
             <h2>Send an enquiry</h2>
