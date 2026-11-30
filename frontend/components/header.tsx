@@ -99,7 +99,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
             ))}
           </nav>
           <div className="header-actions">
-            <Link href="/counselling" className="btn btn-primary btn-small">
+            <Link href="/contact#book" className="btn btn-primary btn-small">
               Free Counselling <ArrowRight size={16} />
             </Link>
           </div>
@@ -138,7 +138,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
               so CSS hides this copy (.mobile-nav-extra) to avoid a duplicate.
             */}
             <Link
-              href="/counselling"
+              href="/contact#book"
               className="btn btn-primary mobile-nav-extra"
               onClick={() => setOpenForPath(null)}
             >

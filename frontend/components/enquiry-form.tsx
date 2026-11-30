@@ -9,6 +9,8 @@ export type Field = {
   options?: string[];
   wide?: boolean;
   placeholder?: string;
+  /** Defaults to true (date fields default to optional). */
+  required?: boolean;
 };
 
 export function EnquiryForm({
@@ -31,7 +33,7 @@ export function EnquiryForm({
         <label key={field.label} className={field.wide ? "field-wide" : ""}>
           <span>{field.label}</span>
           {field.options ? (
-            <select required defaultValue="">
+            <select required={field.required ?? true} defaultValue="">
               <option value="" disabled>
                 Select an option
               </option>
@@ -43,7 +45,7 @@ export function EnquiryForm({
             <textarea rows={5} placeholder={field.placeholder} />
           ) : (
             <input
-              required={field.type !== "date"}
+              required={field.required ?? field.type !== "date"}
               type={field.type || "text"}
               placeholder={
                 field.placeholder || `Enter ${field.label.toLowerCase()}`

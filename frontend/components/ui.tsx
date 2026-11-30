@@ -7,7 +7,7 @@ import { IMAGES, type ArticleTuple } from "./site-data";
 
 export function ButtonLink({
   children,
-  to = "/counselling",
+  to = "/contact#book",
   variant = "primary",
 }: {
   children: ReactNode;

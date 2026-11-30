@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
   cacheComponents: true,
+  // The counselling page was merged into Contact; keep old links and search results working.
+  async redirects() {
+    return [{ source: "/counselling", destination: "/contact", permanent: true }];
+  },
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],

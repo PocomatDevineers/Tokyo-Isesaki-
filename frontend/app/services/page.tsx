@@ -47,7 +47,7 @@ export default function ServicesPage() {
                 </div>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <Link href="/counselling">
+                <Link href="/contact#book">
                   Discuss this service <ArrowRight size={16} />
                 </Link>
               </article>
