@@ -2,13 +2,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   AtSign,
-  Camera,
   Clock3,
   Mail,
   MapPin,
   Phone,
-  Play,
-  Video,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { NAV_ITEMS } from "./site-data";
@@ -51,15 +48,6 @@ export function Footer() {
               aria-label="Facebook"
             >
               <AtSign />
-            </a>
-            <a href="#" aria-label="Instagram">
-              <Camera />
-            </a>
-            <a href="#" aria-label="TikTok">
-              <Play />
-            </a>
-            <a href="#" aria-label="YouTube">
-              <Video />
             </a>
           </div>
         </div>
@@ -122,8 +110,6 @@ export function Footer() {
           >
             Best For Studies
           </a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms &amp; Conditions</a>
         </div>
       </div>
     </footer>
