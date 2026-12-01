@@ -303,3 +303,16 @@ linear-gradient(125deg,#9f0b25,var(--red) 55%,#e63946)}
 @media (max-width:520px){
   .contact-layout .booking-benefits{grid-template-columns:1fr}
 }
+
+/* Text read by screen readers and search engines but not shown on screen. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Performance: on phones the hero text shows immediately (no fade-in), so the first
+   screen is ready sooner. Desktop keeps the intro animation. */
+@media (max-width:760px){
+  .hero-content{animation:none}
+}
+/* Respect visitors who ask their device for less motion. */
+@media (prefers-reduced-motion:reduce){
+  .hero-content,.page-hero>img{animation:none}
+}
