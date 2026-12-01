@@ -87,7 +87,6 @@ const CONTACT_FIELDS: Field[] = [
 const MAP_QUERY =
   "Tokyo Isesaki International Education Foundation, New Road, Pokhara, Nepal";
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=16&output=embed`;
-const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAP_QUERY)}`;
 
 const BENEFITS: readonly [LucideIcon, string, string][] = [
   [CircleDollarSign, "Completely free", "No hidden fees or obligation."],
@@ -219,14 +218,6 @@ export default function ContactPage() {
           <span>
             Near Baby Land, Ward 9, New Road, Pokhara, Gandaki Province 33700
           </span>
-          <a
-            className="btn btn-primary btn-small map-directions"
-            href={MAP_DIRECTIONS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get directions
-          </a>
         </div>
       </section>
     </>
