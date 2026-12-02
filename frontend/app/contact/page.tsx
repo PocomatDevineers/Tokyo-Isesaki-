@@ -81,9 +81,6 @@ const CONTACT_FIELDS: Field[] = [
   },
 ];
 
-<<<<<<< HEAD
-
-=======
 // Office location on Google Maps (no API key needed).
 // For the exact pin: on maps.google.com find the office -> Share -> "Embed a map"
 // -> copy only the src="..." link and paste it here.
@@ -97,7 +94,6 @@ const BENEFITS: readonly [LucideIcon, string, string][] = [
   [GraduationCap, "Student-focused", "Your goals and wellbeing come first."],
   [CalendarDays, "Flexible", "Choose a time that works for you."],
 ];
->>>>>>> 9ca091f72820758fc571cf789416014764e48649
 
 export default function ContactPage() {
   return (
