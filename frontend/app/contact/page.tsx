@@ -77,7 +77,7 @@ const CONTACT_FIELDS: Field[] = [
     label: "Message",
     type: "textarea",
     wide: true,
-    placeholder: "Tell us about your study or work goals in Japan ",
+    placeholder: "Tell us about your study or work goals in Japan",
   },
 ];
 
