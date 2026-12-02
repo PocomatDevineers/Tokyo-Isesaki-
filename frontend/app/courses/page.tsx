@@ -105,7 +105,7 @@ export default function CoursesPage() {
                 <div className="card-body">
                   <h3>{t}</h3>
                   <p>{d}</p>
-                  <Link href="/counselling">
+                  <Link href="/contact#book">
                     Find a program <ArrowRight size={16} />
                   </Link>
                 </div>

@@ -2,35 +2,47 @@ import type { Metadata } from "next";
 import {
   ArrowUpRight,
   BadgeCheck,
+  CalendarDays,
+  CircleDollarSign,
   Clock3,
   FileText,
+  GraduationCap,
   MapPin,
   MessageCircle,
+  UserRound,
+  type LucideIcon,
 } from "lucide-react";
 import { EnquiryForm, type Field } from "@/components/enquiry-form";
 import { IMAGES } from "@/components/site-data";
-import { ButtonLink, PageHero, SectionTitle } from "@/components/ui";
+import { PageHero, SectionTitle } from "@/components/ui";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Our Pokhara Office",
+  title: "Contact Us & Book Free Counselling",
   description:
-    "Visit Tokyo Isesaki International Education Foundation Near Baby Land, Ward 9, New Road, Pokhara (Sun–Fri, 6 AM – 6 PM), call +977 61-577526 / 984-6574759, or send an online enquiry.",
+    "Book a free Japan study or work counselling session or send an enquiry. Visit Tokyo Isesaki International Education Foundation Near Baby Land, Ward 9, New Road, Pokhara (Sun–Fri, 6 AM – 6 PM) or call +977 61-577526 / 984-6574759.",
   path: "/contact",
 });
 
+// One form for both general enquiries and counselling bookings.
+// Preferred date/time are optional: fill them in to request a counselling session.
 const CONTACT_FIELDS: Field[] = [
   { label: "Full Name" },
   { label: "Email", type: "email" },
   { label: "Phone Number", type: "tel" },
   {
-    label: "Preferred Pathway",
+    label: "Education Level",
+    options: ["+2", "Bachelor's", "Master's", "Other"],
+  },
+  {
+    label: "Interested Program",
     options: [
-      "+2 / Japanese Language",
-      "Bachelor's",
-      "Master's",
+      "Japanese Language Classes",
       "Vocational",
-      "Japan Work / SSW",
+      "Undergraduate",
+      "Graduate",
+      "Japan Work / SSW Counselling",
+      "Not sure yet",
     ],
   },
   {
@@ -48,6 +60,19 @@ const CONTACT_FIELDS: Field[] = [
     label: "Preferred Japan Destination",
     options: ["Tokyo", "Osaka", "Kyoto", "Nagoya", "Fukuoka", "Not sure yet"],
   },
+  { label: "Preferred Counselling Date (optional)", type: "date", required: false },
+  {
+    label: "Preferred Time (optional)",
+    required: false,
+    options: [
+      "7:00 AM",
+      "9:00 AM",
+      "11:00 AM",
+      "1:00 PM",
+      "3:00 PM",
+      "5:00 PM",
+    ],
+  },
   {
     label: "Message",
     type: "textarea",
@@ -56,15 +81,31 @@ const CONTACT_FIELDS: Field[] = [
   },
 ];
 
+<<<<<<< HEAD
 
+=======
+// Office location on Google Maps (no API key needed).
+// For the exact pin: on maps.google.com find the office -> Share -> "Embed a map"
+// -> copy only the src="..." link and paste it here.
+const MAP_QUERY =
+  "Tokyo Isesaki International Education Foundation, New Road, Pokhara, Nepal";
+const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=16&output=embed`;
+
+const BENEFITS: readonly [LucideIcon, string, string][] = [
+  [CircleDollarSign, "Completely free", "No hidden fees or obligation."],
+  [UserRound, "Personalized", "Advice based on your academic profile."],
+  [GraduationCap, "Student-focused", "Your goals and wellbeing come first."],
+  [CalendarDays, "Flexible", "Choose a time that works for you."],
+];
+>>>>>>> 9ca091f72820758fc571cf789416014764e48649
 
 export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact Us"
+        eyebrow="Contact & Free Counselling"
         title="Let's talk about your future in Japan."
-        text="Visit our New Road, Pokhara office, call us directly or send an enquiry for Japanese language classes and Japan study/work counselling."
+        text="Book a free counselling session, visit our New Road, Pokhara office, call us directly or send an enquiry for Japanese language classes and Japan study/work counselling."
         image={IMAGES.group}
         path="/contact"
       />
@@ -142,20 +183,39 @@ export default function ContactPage() {
                 </div>
               </article>
             </div>
-            <ButtonLink>Book Free Counselling</ButtonLink>
+            <div className="booking-benefits">
+              {BENEFITS.map(([Icon, t, d]) => (
+                <article key={t}>
+                  <Icon />
+                  <div>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </aside>
-          <div className="form-card">
-            <h2>Send an enquiry</h2>
+          {/* "Book Counselling" buttons across the site link to /contact#book */}
+          <div className="form-card" id="book">
+            <h2>Book free counselling or send an enquiry</h2>
             <p>
-              Complete the form and a counsellor will respond within one working
-              day.
+              Tell us a little about yourself. To book a free counselling
+              session, add your preferred date and time.
             </p>
-            <EnquiryForm fields={CONTACT_FIELDS} />
+            <EnquiryForm fields={CONTACT_FIELDS} button="Send Request" />
           </div>
         </div>
       </section>
-      <section className="map-placeholder">
+      <section className="office-map" aria-label="Office location map">
         <div className="map-lines" />
+        <iframe
+          className="map-frame"
+          src={MAP_EMBED_URL}
+          title="Map showing Tokyo Isesaki International Education Foundation, New Road, Pokhara"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
         <div className="map-pin">
           <MapPin />
           <strong>Tokyo Isesaki International Education Foundation</strong>

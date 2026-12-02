@@ -21,7 +21,7 @@ export default function NotFound() {
         <div className="container" style={{ textAlign: "center" }}>
           <div className="button-row" style={{ justifyContent: "center" }}>
             <ButtonLink to="/">Back to Home</ButtonLink>
-            <ButtonLink to="/counselling" variant="secondary">
+            <ButtonLink to="/contact#book" variant="secondary">
               Book Free Counselling
             </ButtonLink>
           </div>

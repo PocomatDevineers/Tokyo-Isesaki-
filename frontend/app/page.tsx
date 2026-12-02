@@ -143,7 +143,9 @@ export default function HomePage() {
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <Link href="/services">
-                  Learn more <ArrowRight size={16} />
+                  Learn more
+                  <span className="visually-hidden"> about {title}</span>
+                  <ArrowRight size={16} />
                 </Link>
               </article>
             ))}

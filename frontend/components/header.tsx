@@ -12,7 +12,6 @@ import {
   MapPin,
   Menu,
   Phone,
-  UserRound,
   X,
 } from "lucide-react";
 import { Logo } from "./logo";
@@ -100,11 +99,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
             ))}
           </nav>
           <div className="header-actions">
-            <Link href="/login" className="portal-link">
-              <UserRound size={18} />
-              <span>Portal</span>
-            </Link>
-            <Link href="/counselling" className="btn btn-primary btn-small">
+            <Link href="/contact#book" className="btn btn-primary btn-small">
               Free Counselling <ArrowRight size={16} />
             </Link>
           </div>
@@ -138,19 +133,12 @@ function HeaderBar({ pathname }: { pathname: string }) {
               </Link>
             ))}
             {/*
-              Portal + counselling links are only needed in the menu on phones.
-              From 761px up, .header-actions already shows them in the header bar,
-              so CSS hides these copies (.mobile-nav-extra) to avoid duplicates.
+              The counselling button is only needed in the menu on phones.
+              From 761px up, .header-actions already shows it in the header bar,
+              so CSS hides this copy (.mobile-nav-extra) to avoid a duplicate.
             */}
             <Link
-              href="/login"
-              className="mobile-nav-extra"
-              onClick={() => setOpenForPath(null)}
-            >
-              Student Portal <UserRound size={16} />
-            </Link>
-            <Link
-              href="/counselling"
+              href="/contact#book"
               className="btn btn-primary mobile-nav-extra"
               onClick={() => setOpenForPath(null)}
             >

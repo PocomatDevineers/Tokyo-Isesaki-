@@ -11,12 +11,11 @@ const PUBLIC_ROUTES: readonly [
   ["/", 1.0, "weekly"],
   ["/study-in-japan", 0.9, "weekly"],
   ["/services", 0.9, "monthly"],
-  ["/counselling", 0.9, "monthly"],
   ["/courses", 0.85, "monthly"],
   ["/schools", 0.85, "monthly"],
   ["/about", 0.8, "monthly"],
   ["/blog", 0.8, "weekly"],
-  ["/contact", 0.8, "yearly"],
+  ["/contact", 0.9, "monthly"],
   ["/success-stories", 0.75, "monthly"],
 ];
 

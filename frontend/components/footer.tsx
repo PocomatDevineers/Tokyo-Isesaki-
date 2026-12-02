@@ -2,13 +2,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   AtSign,
-  Camera,
   Clock3,
   Mail,
   MapPin,
   Phone,
-  Play,
-  Video,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { NAV_ITEMS } from "./site-data";
@@ -52,15 +49,6 @@ export function Footer() {
             >
               <AtSign />
             </a>
-            <a href="#" aria-label="Instagram">
-              <Camera />
-            </a>
-            <a href="#" aria-label="TikTok">
-              <Play />
-            </a>
-            <a href="#" aria-label="YouTube">
-              <Video />
-            </a>
           </div>
         </div>
         <FooterLinks title="Quick Links" items={NAV_ITEMS.slice(1, 7)} />
@@ -97,7 +85,7 @@ export function Footer() {
           <p>
             <Clock3 /> Sunday–Friday, 6:00 AM – 6:00 PM
           </p>
-          <Link href="/counselling" className="footer-cta">
+          <Link href="/contact#book" className="footer-cta">
             Book an appointment <ArrowRight size={16} />
           </Link>
         </div>
@@ -122,8 +110,6 @@ export function Footer() {
           >
             Best For Studies
           </a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms &amp; Conditions</a>
         </div>
       </div>
     </footer>
