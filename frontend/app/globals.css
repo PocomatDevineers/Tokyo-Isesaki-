@@ -334,3 +334,58 @@ linear-gradient(125deg,#9f0b25,var(--red) 55%,#e63946)}
    search box lines up with the dropdowns (which have a small heading above). */
 .filter-panel .search-field{align-self:end}
 .search-field svg{top:50%;bottom:auto;height:18px;transform:translateY(-50%)}
+
+/* Footer: partners + contributors (start) ------------------------------------ */
+.footer{--footer-ease:cubic-bezier(.22,.61,.36,1)}
+.footer-col>a,.footer-bottom a{transition:color .25s var(--footer-ease),transform .25s var(--footer-ease)}
+.footer-col>a:not(.footer-cta):hover{transform:translateX(4px)}
+.footer-bottom a:hover{color:#fff}
+.footer-cta svg{transition:transform .25s var(--footer-ease)}
+.footer-cta:hover svg{transform:translateX(4px)}
+.socials a{transition:color .25s var(--footer-ease),background .25s var(--footer-ease),border-color .25s var(--footer-ease),transform .25s var(--footer-ease)}
+.socials a:hover,.socials a:focus-visible{color:#fff;background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.footer-credits{border-top:1px solid #293143;padding-top:44px;padding-bottom:44px}
+.footer-quote{margin:0 auto 38px;max-width:640px;text-align:center}
+.footer-quote blockquote{margin:0}
+.footer-quote-jp{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 10px;color:#fff;font-size:22px;font-weight:600;letter-spacing:.12em;font-family:"Noto Sans JP","Yu Gothic","Hiragino Sans","Meiryo",sans-serif}
+.footer-quote-jp:before,.footer-quote-jp:after{content:"";width:56px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--red))}
+.footer-quote-jp:after{background:linear-gradient(90deg,var(--red),transparent)}
+.footer-quote-en{margin:0;text-wrap:balance;color:#c8cdd6;font-size:15px;font-style:italic;line-height:1.6}
+.footer-quote figcaption{margin-top:8px;color:#ff7884;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.footer-credit-cards{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.footer-card{background:rgba(255,255,255,.025);border:1px solid #293143;border-radius:18px;padding:24px 26px 26px;transition:border-color .35s var(--footer-ease),background .35s var(--footer-ease)}
+.footer-card:hover{border-color:#3a4458;background:rgba(255,255,255,.04)}
+.footer-card h3{display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;margin:0 0 6px}
+.footer-card h3:before{content:"";width:18px;height:2px;border-radius:2px;background:var(--red)}
+.footer-card-note{margin:0 0 20px 28px;text-wrap:pretty;color:#9aa3b2;font-size:12px;line-height:1.5}
+.footer-partner-list,.footer-contributor-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.footer-partner-list{gap:18px 30px}
+.footer-partner{display:flex;flex-direction:column;align-items:center;gap:10px;color:#c8cdd6;font-size:12px;text-decoration:none;transition:color .3s var(--footer-ease)}
+.footer-partner-badge{width:78px;height:78px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.25);transition:transform .35s var(--footer-ease),box-shadow .35s var(--footer-ease)}
+.footer-partner-badge img{width:60px;height:60px;object-fit:contain;transition:transform .35s var(--footer-ease)}
+.footer-partner-name{display:inline-flex;align-items:center;gap:4px}
+.footer-partner-name svg{opacity:.6;transition:transform .3s var(--footer-ease),opacity .3s var(--footer-ease)}
+.footer-partner:hover,.footer-partner:focus-visible{color:#fff}
+.footer-partner:hover .footer-partner-badge,.footer-partner:focus-visible .footer-partner-badge{transform:translateY(-4px);box-shadow:0 0 0 3px var(--red),0 14px 30px rgba(200,16,46,.28)}
+.footer-partner:hover .footer-partner-badge img,.footer-partner:focus-visible .footer-partner-badge img{transform:scale(1.06)}
+.footer-partner:hover .footer-partner-name svg,.footer-partner:focus-visible .footer-partner-name svg{opacity:1;transform:translate(2px,-2px)}
+a.footer-partner:focus-visible{outline:none}
+.footer-contributor-list{gap:12px}
+.footer-contributor{display:inline-flex;align-items:center;gap:11px;padding:7px 18px 7px 7px;border:1px solid #293143;border-radius:999px;background:rgba(255,255,255,.03);color:#e5e7eb;font-size:13px;font-weight:600;transition:transform .3s var(--footer-ease),border-color .3s var(--footer-ease),background .3s var(--footer-ease)}
+.contributor-initials{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(200,16,46,.14);border:1px solid rgba(255,120,132,.35);color:#ff7884;font-size:11px;font-weight:800;letter-spacing:.5px;transition:background .3s var(--footer-ease),color .3s var(--footer-ease),border-color .3s var(--footer-ease)}
+.footer-contributor:hover{transform:translateY(-2px);border-color:rgba(255,120,132,.45);background:rgba(200,16,46,.08)}
+.footer-contributor:hover .contributor-initials{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:760px){
+  .footer-credit-cards{grid-template-columns:1fr}
+  .footer-credits{padding-top:36px;padding-bottom:36px}
+  .footer-quote{margin-bottom:28px}
+  .footer-quote-jp{font-size:19px;gap:12px}
+  .footer-quote-jp:before,.footer-quote-jp:after{width:28px}
+  .footer-quote-en{font-size:14px}
+  .footer-card{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .footer *,.footer *:before,.footer *:after{transition:none!important}
+  .footer-col>a:not(.footer-cta):hover,.footer-cta:hover svg,.socials a:hover,.footer-partner:hover .footer-partner-badge,.footer-partner:focus-visible .footer-partner-badge,.footer-partner:hover .footer-partner-badge img,.footer-contributor:hover{transform:none}
+}
+/* Footer: partners + contributors (end) -------------------------------------- */

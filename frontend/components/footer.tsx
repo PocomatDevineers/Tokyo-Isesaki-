@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   AtSign,
   Clock3,
   Mail,
@@ -9,6 +11,27 @@ import {
 } from "lucide-react";
 import { Logo } from "./logo";
 import { NAV_ITEMS } from "./site-data";
+
+type Partner = {
+  name: string;
+  logo: string;
+  /** Partner website or Facebook page. Leave empty for a logo without a link. */
+  href?: string;
+};
+
+// Partner organisations shown in the footer ("In Partnership With").
+const PARTNERS: Partner[] = [
+  { name: "Pocomat Devineers", logo: "/partners/pocomat-devineers.webp", href: "" },
+  { name: "Pocomat", logo: "/partners/pocomat.webp", href: "" },
+];
+
+const CONTRIBUTORS = ["Aditya Karki", "Sujal Tiwari"];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
 
 function FooterLinks({
   title,
@@ -88,6 +111,76 @@ export function Footer() {
           <Link href="/contact#book" className="footer-cta">
             Book an appointment <ArrowRight size={16} />
           </Link>
+        </div>
+      </div>
+      <div className="container footer-credits">
+        <figure className="footer-quote">
+          <blockquote>
+            <p className="footer-quote-jp" lang="ja">
+              {"\u5343\u91cc\u306e\u9053\u3082\u4e00\u6b69\u304b\u3089"}
+            </p>
+            <p className="footer-quote-en">
+              &ldquo;A journey of a thousand miles begins with a single step.&rdquo;
+            </p>
+          </blockquote>
+          <figcaption>Japanese proverb</figcaption>
+        </figure>
+        <div className="footer-credit-cards">
+          <section className="footer-card" aria-labelledby="footer-partners-title">
+            <h3 id="footer-partners-title">In Partnership With</h3>
+            <p className="footer-card-note">Trusted organisations we work alongside.</p>
+            <ul className="footer-partner-list">
+              {PARTNERS.map((partner) => {
+                const content = (
+                  <>
+                    <span className="footer-partner-badge">
+                      <Image
+                        src={partner.logo}
+                        alt={`${partner.name} logo`}
+                        width={60}
+                        height={60}
+                      />
+                    </span>
+                    <span className="footer-partner-name">
+                      {partner.name}
+                      {partner.href ? <ArrowUpRight size={13} aria-hidden="true" /> : null}
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={partner.name}>
+                    {partner.href ? (
+                      <a
+                        className="footer-partner"
+                        href={partner.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${partner.name} (opens in a new tab)`}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <span className="footer-partner">{content}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <section className="footer-card" aria-labelledby="footer-contributors-title">
+            <h3 id="footer-contributors-title">Contributors</h3>
+            <p className="footer-card-note">With thanks to the people who contributed to this project.</p>
+            <ul className="footer-contributor-list">
+              {CONTRIBUTORS.map((name) => (
+                <li key={name} className="footer-contributor">
+                  <span className="contributor-initials" aria-hidden="true">
+                    {initials(name)}
+                  </span>
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
       <div className="container footer-bottom">
