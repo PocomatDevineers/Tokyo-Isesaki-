@@ -371,10 +371,15 @@ linear-gradient(125deg,#9f0b25,var(--red) 55%,#e63946)}
 .footer-partner:hover .footer-partner-name svg,.footer-partner:focus-visible .footer-partner-name svg{opacity:1;transform:translate(2px,-2px)}
 a.footer-partner:focus-visible{outline:none}
 .footer-contributor-list{gap:12px}
-.footer-contributor{display:inline-flex;align-items:center;gap:11px;padding:7px 18px 7px 7px;border:1px solid #293143;border-radius:999px;background:rgba(255,255,255,.03);color:#e5e7eb;font-size:13px;font-weight:600;transition:transform .3s var(--footer-ease),border-color .3s var(--footer-ease),background .3s var(--footer-ease)}
+.footer-contributor{display:inline-flex;box-shadow:0 0 0 transparent;align-items:center;gap:11px;padding:7px 18px 7px 7px;border:1px solid #293143;border-radius:999px;background:rgba(255,255,255,.03);color:#e5e7eb;font-size:13px;font-weight:600;transition:transform .3s var(--footer-ease),border-color .3s var(--footer-ease),background .3s var(--footer-ease),box-shadow .3s var(--footer-ease),color .3s var(--footer-ease)}
 .contributor-initials{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(200,16,46,.14);border:1px solid rgba(255,120,132,.35);color:#ff7884;font-size:11px;font-weight:800;letter-spacing:.5px;transition:background .3s var(--footer-ease),color .3s var(--footer-ease),border-color .3s var(--footer-ease)}
-.footer-contributor:hover{transform:translateY(-2px);border-color:rgba(255,120,132,.45);background:rgba(200,16,46,.08)}
-.footer-contributor:hover .contributor-initials{background:var(--red);border-color:var(--red);color:#fff}
+.footer-contributor:hover,.footer-contributor:focus-visible{transform:translateY(-2px);border-color:rgba(255,120,132,.45);background:rgba(200,16,46,.08)}
+.footer-contributor:hover .contributor-initials,.footer-contributor:focus-visible .contributor-initials{background:var(--red);border-color:var(--red);color:#fff}
+a.footer-contributor{text-decoration:none;padding-right:14px}
+a.footer-contributor:hover,a.footer-contributor:focus-visible{color:#fff;box-shadow:0 10px 24px rgba(200,16,46,.18)}
+a.footer-contributor:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(200,16,46,.55)}
+.footer-contributor svg{margin-left:-3px;color:#ff7884;opacity:.6;transition:transform .3s var(--footer-ease),opacity .3s var(--footer-ease)}
+.footer-contributor:hover svg,.footer-contributor:focus-visible svg{opacity:1;transform:translate(2px,-2px)}
 @media (max-width:760px){
   .footer-credit-cards{grid-template-columns:1fr}
   .footer-credits{padding-top:36px;padding-bottom:36px}
@@ -386,6 +391,6 @@ a.footer-partner:focus-visible{outline:none}
 }
 @media (prefers-reduced-motion:reduce){
   .footer *,.footer *:before,.footer *:after{transition:none!important}
-  .footer-col>a:not(.footer-cta):hover,.footer-cta:hover svg,.socials a:hover,.footer-partner:hover .footer-partner-badge,.footer-partner:focus-visible .footer-partner-badge,.footer-partner:hover .footer-partner-badge img,.footer-contributor:hover{transform:none}
+  .footer-col>a:not(.footer-cta):hover,.footer-cta:hover svg,.socials a:hover,.footer-partner:hover .footer-partner-badge,.footer-partner:focus-visible .footer-partner-badge,.footer-partner:hover .footer-partner-badge img,.footer-contributor:hover,.footer-contributor:focus-visible,.footer-contributor:hover svg,.footer-partner:hover .footer-partner-name svg{transform:none}
 }
 /* Footer: partners + contributors (end) -------------------------------------- */

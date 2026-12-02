@@ -19,13 +19,31 @@ type Partner = {
   href?: string;
 };
 
+type Contributor = {
+  name: string;
+  /** Profile link (e.g. LinkedIn). Leave empty for a name without a link. */
+  href?: string;
+};
+
 // Partner organisations shown in the footer ("In Partnership With").
 const PARTNERS: Partner[] = [
-  { name: "Pocomat Devineers", logo: "/partners/pocomat-devineers.webp", href: "" },
-  { name: "Pocomat", logo: "/partners/pocomat.webp", href: "" },
+  {
+    name: "Pocomat Devineers",
+    logo: "/partners/pocomat-devineers.webp",
+    href: "https://pocomat.com/pocomatdevineers-home",
+  },
+  {
+    name: "Pocomat",
+    logo: "/partners/pocomat.webp",
+    href: "https://pocomat.com/computeracademy-home",
+  },
 ];
 
-const CONTRIBUTORS = ["Aditya Karki", "Sujal Tiwari"];
+// People credited in the footer ("Contributors").
+const CONTRIBUTORS: Contributor[] = [
+  { name: "Aditya Karki", href: "https://www.linkedin.com/in/aditya-karki-749444290/" },
+  { name: "Sujal Tiwari", href: "https://www.linkedin.com/in/sujal-tiwari-b72945381/" },
+];
 
 const initials = (name: string) =>
   name
@@ -156,6 +174,7 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${partner.name} (opens in a new tab)`}
+                        title={`Visit ${partner.name}`}
                       >
                         {content}
                       </a>
@@ -171,14 +190,35 @@ export function Footer() {
             <h3 id="footer-contributors-title">Contributors</h3>
             <p className="footer-card-note">With thanks to the people who contributed to this project.</p>
             <ul className="footer-contributor-list">
-              {CONTRIBUTORS.map((name) => (
-                <li key={name} className="footer-contributor">
-                  <span className="contributor-initials" aria-hidden="true">
-                    {initials(name)}
-                  </span>
-                  {name}
-                </li>
-              ))}
+              {CONTRIBUTORS.map((person) => {
+                const content = (
+                  <>
+                    <span className="contributor-initials" aria-hidden="true">
+                      {initials(person.name)}
+                    </span>
+                    {person.name}
+                    {person.href ? <ArrowUpRight size={14} aria-hidden="true" /> : null}
+                  </>
+                );
+                return (
+                  <li key={person.name}>
+                    {person.href ? (
+                      <a
+                        className="footer-contributor"
+                        href={person.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${person.name} on LinkedIn (opens in a new tab)`}
+                        title={`${person.name} on LinkedIn`}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <span className="footer-contributor">{content}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         </div>
