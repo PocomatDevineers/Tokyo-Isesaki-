@@ -65,6 +65,8 @@ const BENEFITS: readonly [LucideIcon, string, string][] = [
   [CalendarDays, "Flexible", "Choose a time that works for you."],
 ];
 
+
+
 export default function BookingPage() {
   return (
     <>
