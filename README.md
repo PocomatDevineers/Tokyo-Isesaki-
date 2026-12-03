@@ -221,8 +221,8 @@ git push origin main
 |---|---|
 | Aditya Karki | [LinkedIn](https://www.linkedin.com/in/aditya-karki-749444290/) |
 | Sujal Tiwari | [LinkedIn](https://www.linkedin.com/in/sujal-tiwari-b72945381/) |
-| Sachin Gurung | - |
-| Anita Poudel | - |
+| Sachin Gurung | [LinkedIn](https://www.linkedin.com/in/sachin-gurung-90b45a359/) |
+| Anita Poudel | [LinkedIn](https://www.linkedin.com/in/anita-paudel-55300236b/) |
 
 ### In Partnership With
 
