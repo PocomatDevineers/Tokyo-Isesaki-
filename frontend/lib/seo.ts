@@ -25,7 +25,7 @@ export const CORE_KEYWORDS = [
   "Japan study and work counselling",
   "education consultancy New Road Pokhara",
   "Japanese language school admission Nepal",
-  "SSW Japan counselling Pokhara",
+  "SSW Japan counselling Pokhara ",
 ];
 
 type PageSeoOptions = {
