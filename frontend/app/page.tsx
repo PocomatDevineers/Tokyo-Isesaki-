@@ -245,7 +245,7 @@ export default function HomePage() {
                 <div className="image-wrap">
                   <Image
                     src={img}
-                    alt=""
+                    alt={`${title} in Japan`}
                     fill
                     sizes="(max-width: 760px) 100vw, (max-width: 1240px) 50vw, 280px"
                   />

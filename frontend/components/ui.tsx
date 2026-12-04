@@ -132,7 +132,7 @@ export function ArticleCard({
       <div className="image-wrap">
         <Image
           src={img}
-          alt=""
+          alt={title}
           fill
           sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 380px"
         />

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
-const LAST_MODIFIED = "2026-11-27";
+// The sitemap is built once per deploy, so this is the date the site was last published.
+const LAST_MODIFIED = new Date();
 
 const PUBLIC_ROUTES: readonly [
   path: string,

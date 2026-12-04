@@ -43,6 +43,8 @@ const PARTNERS: Partner[] = [
 const CONTRIBUTORS: Contributor[] = [
   { name: "Aditya Karki", href: "https://www.linkedin.com/in/aditya-karki-749444290/" },
   { name: "Sujal Tiwari", href: "https://www.linkedin.com/in/sujal-tiwari-b72945381/" },
+  { name: "Sachin Gurung", href: "https://www.linkedin.com/in/sachin-gurung-90b45a359/" },
+  { name: "Anita Poudel", href: "https://www.linkedin.com/in/anita-paudel-55300236b/" },
 ];
 
 const initials = (name: string) =>

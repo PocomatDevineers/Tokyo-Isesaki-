@@ -93,7 +93,7 @@ export default function CoursesPage() {
                 <div className="image-wrap">
                   <Image
                     src={img}
-                    alt=""
+                    alt={`${t} course in Japan`}
                     fill
                     sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 380px"
                   />
