@@ -23,37 +23,39 @@ const STATS: readonly [string, string][] = [
   ["MOEST 899", "Registered with the Ministry of Education"],
 ];
 
-// Counsellor's message: client-approved text, keep it word for word.
-const COUNSELLOR_INTRO = [
-  "Dear Students,",
-  "Namaste and warm greetings from Tokyo Isesaki International Education Foundation, New Road, Pokhara.",
-  "If you are dreaming of studying in Japan, you are already on the right path. Japan offers more than world-class education. It teaches discipline and respect, opens real opportunities, and helps you build a bright future for yourself and your family.",
-  "As your Counsellor and Documentation Officer, I am here to guide you at every step.",
-] as const;
-
-const COUNSELLOR_POINTS: readonly [string, string][] = [
+// Short message cards; the full messages live only on the About page.
+// [name, role, photo, width, height, alt, quote, link]
+const MESSAGE_CARDS: readonly [
+  string,
+  string,
+  string,
+  number,
+  number,
+  string,
+  string,
+  string,
+][] = [
   [
-    "Choosing the right path",
-    "We help you choose the right Japanese language school, college or university for your academic background, your goals and your budget, not simply what is popular.",
+    "Raju Gautam",
+    "Managing Director",
+    "/images/raju-gautam.webp",
+    380,
+    475,
+    "Raju Gautam, Managing Director",
+    "Our mission is not simply to teach the Japanese language; it is to turn students' dreams into reality.",
+    "/about#md-message",
   ],
   [
-    "Japanese language preparation",
-    "We guide your NAT, JLPT and J-CERT preparation, so you can meet your language requirement with confidence and settle into life in Japan more easily.",
-  ],
-  [
-    "Complete documentation support",
-    "From academic and financial documents and the affidavit to the COE application and visa interview preparation, we check every paper carefully so you can apply with confidence.",
-  ],
-  [
-    "Honest guidance",
-    "We believe in transparent counselling. We tell you the real cost, process, timeline and job opportunities in Japan. No false promises, only honest guidance.",
+    "Mrs. Bhagawati Bhandari Gautam",
+    "Counsellor and Documentation Officer",
+    "/images/bhagawati-bhandari-gautam.webp",
+    580,
+    725,
+    "Mrs. Bhagawati Bhandari Gautam, Counsellor and Documentation Officer",
+    "If you are serious, disciplined and ready to learn, a wonderful future is waiting for you in Japan.",
+    "/about#counsellor-message",
   ],
 ];
-
-const COUNSELLOR_CLOSING = [
-  "Studying in Japan takes patience, hard work and the right guidance. If you are serious, disciplined and ready to learn, a wonderful future is waiting for you in Japan.",
-  "Please visit us for a free counselling session. Bring your academic documents and your questions, and we will plan your journey together.",
-] as const;
 
 const POPULAR_DESTINATIONS: readonly [string, string, string][] = [
   ["Tokyo", IMAGES.tokyo, "Global, fast-paced, connected"],
@@ -372,65 +374,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section cream-section msg-section msg-counsellor">
-        <div className="container msg-grid">
-          <figure className="msg-portrait">
-            <div className="msg-portrait-frame">
-              <Image
-                src="/images/bhagawati-bhandari-gautam.webp"
-                alt="Portrait of Mrs. Bhagawati Bhandari Gautam, Counsellor and Documentation Officer at Tokyo Isesaki"
-                width={580}
-                height={725}
-                sizes="(max-width: 760px) calc(100vw - 40px), 420px"
-              />
-            </div>
-            <figcaption>
-              <strong>Mrs. Bhagawati Bhandari Gautam</strong>
-              <span>Counsellor and Documentation Officer</span>
-            </figcaption>
-          </figure>
-          <div className="msg-body">
-            <SectionTitle
-              eyebrow="From our counselling desk"
-              title="A message from your counsellor"
-            />
-            <div className="msg-letter">
-              {COUNSELLOR_INTRO.map((text) => (
-                <p key={text}>{text}</p>
-              ))}
-            </div>
-            <ol className="msg-points">
-              {COUNSELLOR_POINTS.map(([title, text], i) => (
-                <li key={title}>
-                  <span className="msg-point-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p>
-                    <strong>{title}</strong> — {text}
-                  </p>
-                </li>
-              ))}
-            </ol>
-            <div className="msg-letter">
-              {COUNSELLOR_CLOSING.map((text) => (
-                <p key={text}>{text}</p>
-              ))}
-            </div>
-            <div className="msg-signature">
-              <p>With best wishes,</p>
-              <p className="msg-sign-name">Mrs. Bhagawati Bhandari Gautam</p>
-              <p>Counsellor and Documentation Officer</p>
-              <p>
-                Tokyo Isesaki International Education Foundation, New Road,
-                Pokhara
-              </p>
-            </div>
-            <p className="msg-tagline">
-              Your Dream, Our Guidance — Let&apos;s Go to Japan Together.
-            </p>
-            <ButtonLink to="/contact#book">
-              Book a free counselling session
-            </ButtonLink>
+      <section className="section cream-section msg-section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Messages from our team"
+            title="Guidance from the people who lead us"
+          />
+          <div className="msg-cards">
+            {MESSAGE_CARDS.map(([name, role, img, w, h, alt, quote, href]) => (
+              <article className="msg-card" key={name}>
+                <div className="msg-card-photo">
+                  <Image
+                    src={img}
+                    alt={alt}
+                    width={w}
+                    height={h}
+                    sizes="(max-width: 360px) calc(100vw - 28px), 320px"
+                  />
+                </div>
+                <div className="msg-card-body">
+                  <h3>{name}</h3>
+                  <p className="msg-card-role">{role}</p>
+                  <blockquote className="msg-card-quote">
+                    <p>“{quote}”</p>
+                  </blockquote>
+                  <Link className="msg-card-link" href={href}>
+                    Read full message
+                    <span className="visually-hidden"> from {name}</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

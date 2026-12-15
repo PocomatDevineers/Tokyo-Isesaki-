@@ -7,7 +7,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { CtaBand, PageHero, SectionTitle } from "@/components/ui";
+import { ButtonLink, CtaBand, PageHero, SectionTitle } from "@/components/ui";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -16,18 +16,6 @@ export const metadata: Metadata = buildPageMetadata({
     "Learn about Tokyo Isesaki International Education Foundation Pvt. Ltd. (MOEST 2082/83 Reg. No. 899) in New Road, Pokhara—our mission, values, and Japan study advisors.",
   path: "/about",
 });
-
-// [name, role, photo, photo width, photo height]
-const TEAM: readonly [string, string, string, number, number][] = [
-  ["Raju Gautam", "Managing Director", "/images/raju-gautam.webp", 380, 475],
-  [
-    "Mrs. Bhagawati Bhandari Gautam",
-    "Counsellor and Documentation Officer",
-    "/images/bhagawati-bhandari-gautam.webp",
-    580,
-    725,
-  ],
-];
 
 // Managing Director's message: client-approved text, keep it word for word.
 const MD_MESSAGE = [
@@ -42,6 +30,38 @@ const MD_MESSAGE = [
 
 const MD_QUOTE =
   "Our mission is not simply to teach the Japanese language; it is to turn students' dreams into reality and create opportunities for a brighter international future.";
+
+// Counsellor's message: client-approved text, keep it word for word.
+const COUNSELLOR_INTRO = [
+  "Dear Students,",
+  "Namaste and warm greetings from Tokyo Isesaki International Education Foundation, New Road, Pokhara.",
+  "If you are dreaming of studying in Japan, you are already on the right path. Japan offers more than world-class education. It teaches discipline and respect, opens real opportunities, and helps you build a bright future for yourself and your family.",
+  "As your Counsellor and Documentation Officer, I am here to guide you at every step.",
+] as const;
+
+const COUNSELLOR_POINTS: readonly [string, string][] = [
+  [
+    "Choosing the right path",
+    "We help you choose the right Japanese language school, college or university for your academic background, your goals and your budget, not simply what is popular.",
+  ],
+  [
+    "Japanese language preparation",
+    "We guide your NAT, JLPT and J-CERT preparation, so you can meet your language requirement with confidence and settle into life in Japan more easily.",
+  ],
+  [
+    "Complete documentation support",
+    "From academic and financial documents and the affidavit to the COE application and visa interview preparation, we check every paper carefully so you can apply with confidence.",
+  ],
+  [
+    "Honest guidance",
+    "We believe in transparent counselling. We tell you the real cost, process, timeline and job opportunities in Japan. No false promises, only honest guidance.",
+  ],
+];
+
+const COUNSELLOR_CLOSING = [
+  "Studying in Japan takes patience, hard work and the right guidance. If you are serious, disciplined and ready to learn, a wonderful future is waiting for you in Japan.",
+  "Please visit us for a free counselling session. Bring your academic documents and your questions, and we will plan your journey together.",
+] as const;
 
 // [photo, width, height, alt text, caption, extra class]
 const GALLERY: readonly [string, number, number, string, string, string?][] = [
@@ -191,6 +211,97 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <section
+        id="counsellor-message"
+        className="section cream-section msg-section"
+      >
+        <div className="container msg-grid msg-grid-reverse">
+          <figure className="msg-portrait">
+            <div className="msg-portrait-frame">
+              <Image
+                src="/images/bhagawati-bhandari-gautam.webp"
+                alt="Portrait of Mrs. Bhagawati Bhandari Gautam, Counsellor and Documentation Officer at Tokyo Isesaki"
+                width={580}
+                height={725}
+                sizes="(max-width: 760px) calc(100vw - 28px), 420px"
+              />
+            </div>
+            <figcaption>
+              <strong>Mrs. Bhagawati Bhandari Gautam</strong>
+              <span>Counsellor and Documentation Officer</span>
+            </figcaption>
+          </figure>
+          <div className="msg-body">
+            <SectionTitle
+              eyebrow="From our counselling desk"
+              title="A message from your counsellor"
+            />
+            <div className="msg-letter">
+              {COUNSELLOR_INTRO.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+            <ol className="msg-points">
+              {COUNSELLOR_POINTS.map(([title, text], i) => (
+                <li key={title}>
+                  <span className="msg-point-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p>
+                    <strong>{title}</strong> — {text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <div className="msg-letter">
+              {COUNSELLOR_CLOSING.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+            <div className="msg-signature">
+              <p>With best wishes,</p>
+              <p className="msg-sign-name">Mrs. Bhagawati Bhandari Gautam</p>
+              <p>Counsellor and Documentation Officer</p>
+              <p>
+                Tokyo Isesaki International Education Foundation, New Road,
+                Pokhara
+              </p>
+            </div>
+            <p className="msg-tagline">
+              Your Dream, Our Guidance — Let&apos;s Go to Japan Together.
+            </p>
+            <ButtonLink to="/contact#book">
+              Book a free counselling session
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Life at Tokyo Isesaki"
+            title="Activities and events"
+          />
+          <div className="gallery-grid">
+            {GALLERY.map(([src, w, h, alt, caption, extra]) => (
+              <figure className="gallery-item" key={src}>
+                <div className="gallery-frame">
+                  <Image
+                    className={extra}
+                    src={src}
+                    alt={alt}
+                    width={w}
+                    height={h}
+                    sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1024px) 50vw, 380px"
+                  />
+                </div>
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="section cream-section">
         <div className="container mission-grid">
           <article>
@@ -253,58 +364,6 @@ export default function AboutPage() {
                 <strong>{n}</strong>
                 <span>{l}</span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <SectionTitle
-            center
-            eyebrow="People behind your journey"
-            title="Meet our team"
-          />
-          <div className="team-grid msg-team-grid">
-            {TEAM.map(([n, r, img, w, h]) => (
-              <article key={n}>
-                <div className="team-photo">
-                  <Image
-                    src={img}
-                    alt={`Portrait of ${n}, ${r}`}
-                    width={w}
-                    height={h}
-                    sizes="(max-width: 520px) calc(100vw - 40px), 280px"
-                  />
-                </div>
-                <h3>{n}</h3>
-                <p>{r}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section cream-section">
-        <div className="container">
-          <SectionTitle
-            center
-            eyebrow="Life at Tokyo Isesaki"
-            title="Activities and events"
-          />
-          <div className="gallery-grid">
-            {GALLERY.map(([src, w, h, alt, caption, extra]) => (
-              <figure className="gallery-item" key={src}>
-                <div className="gallery-frame">
-                  <Image
-                    className={extra}
-                    src={src}
-                    alt={alt}
-                    width={w}
-                    height={h}
-                    sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1024px) 50vw, 380px"
-                  />
-                </div>
-                <figcaption>{caption}</figcaption>
-              </figure>
             ))}
           </div>
         </div>
