@@ -238,3 +238,5 @@ The website footer reads from `CONTRIBUTORS` and `PARTNERS` in `frontend/compone
 ## License
 
 Proprietary. &copy; 2026 Tokyo Isesaki International Education Foundation Pvt. Ltd. All rights reserved. The code and content may not be copied, distributed or reused without written permission.
+
+Thnankyou
