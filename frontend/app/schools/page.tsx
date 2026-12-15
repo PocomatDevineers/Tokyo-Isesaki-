@@ -18,7 +18,7 @@ export default function SchoolsPage() {
         eyebrow="Schools & Universities"
         title="Find an institution that fits your ambitions."
         text="Search and compare study options by destination, institution type, program and budget."
-        image={IMAGES.campus}
+        image={IMAGES.campusLawn}
         path="/schools"
       />
       <SchoolsDirectory />

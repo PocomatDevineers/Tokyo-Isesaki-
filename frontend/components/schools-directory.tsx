@@ -12,7 +12,15 @@ const EXTRA_FILTERS: readonly [string, readonly string[]][] = [
   ["Budget", ["Any budget", "Under ¥750k", "¥750k–¥1m"]],
 ];
 
-const SCHOOL_COVERS = [IMAGES.campus, IMAGES.city, IMAGES.sakura] as const;
+// One cover per institution card, so no photo repeats in the list.
+const SCHOOL_COVERS = [
+  IMAGES.campus,
+  IMAGES.campusTower,
+  IMAGES.campusGate,
+  IMAGES.campusPath,
+  IMAGES.campusModern,
+  IMAGES.clockTower,
+] as const;
 
 const ALL_SCHOOLS = [1, 2, 3, 4, 5, 6].map((n, i) => ({
   name: `Partner Institution ${String(n).padStart(2, "0")}`,
@@ -20,7 +28,7 @@ const ALL_SCHOOLS = [1, 2, 3, 4, 5, 6].map((n, i) => ({
   type: i % 2 ? "Vocational School" : "Language School",
   course: i % 2 ? "Business, IT & Hospitality" : "Japanese Language",
   duration: i % 2 ? "2 years" : "1–2 years",
-  cover: SCHOOL_COVERS[i % 3],
+  cover: SCHOOL_COVERS[i % SCHOOL_COVERS.length],
 }));
 
 export function SchoolsDirectory() {

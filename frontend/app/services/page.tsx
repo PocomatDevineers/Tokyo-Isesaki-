@@ -25,7 +25,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Complete support for your Japan journey."
         text="Expert guidance, careful preparation and personal support—before, during and after your application."
-        image={IMAGES.campus}
+        image={IMAGES.documents}
         path="/services"
       />
       <section className="section">
@@ -59,8 +59,8 @@ export default function ServicesPage() {
         <div className="container split-layout">
           <Image
             className="rounded-media"
-            src={IMAGES.group}
-            alt="Students receiving guidance"
+            src={IMAGES.counselling}
+            alt="A counsellor talking one-to-one with a student"
             width={800}
             height={600}
             sizes="(max-width: 760px) 100vw, 560px"

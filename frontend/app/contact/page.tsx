@@ -102,7 +102,7 @@ export default function ContactPage() {
         eyebrow="Contact & Free Counselling"
         title="Let's talk about your future in Japan."
         text="Book a free counselling session, visit our New Road, Pokhara office, call us directly or send an enquiry for Japanese language classes and Japan study/work counselling."
-        image={IMAGES.group}
+        image={IMAGES.airport}
         path="/contact"
       />
       <section className="section">

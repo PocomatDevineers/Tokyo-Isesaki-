@@ -40,8 +40,8 @@ export function BlogExplorer() {
       <div className="container">
         <article className="featured-article">
           <Image
-            src={IMAGES.sakura}
-            alt="Japan in spring"
+            src={IMAGES.fujiSunset}
+            alt="Snow-capped Mount Fuji under a clear evening sky"
             width={800}
             height={560}
             sizes="(max-width: 960px) 100vw, 620px"

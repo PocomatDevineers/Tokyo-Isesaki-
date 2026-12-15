@@ -51,12 +51,15 @@ export function PageHero({
   title,
   text,
   image = IMAGES.tokyo,
+  imageAlt = "",
   path,
 }: {
   eyebrow: string;
   title: string;
   text: string;
   image?: string;
+  /** Leave empty when the hero photo is only decoration. */
+  imageAlt?: string;
   path?: string;
 }) {
   const breadcrumbJsonLd = path
@@ -73,7 +76,7 @@ export function PageHero({
       )}
       <Image
         src={image}
-        alt=""
+        alt={imageAlt}
         fill
         loading="eager"
         fetchPriority="high"

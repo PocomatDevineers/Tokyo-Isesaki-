@@ -7,7 +7,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { IMAGES } from "@/components/site-data";
 import { CtaBand, PageHero, SectionTitle } from "@/components/ui";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -18,12 +17,70 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/about",
 });
 
-const TEAM: readonly [string, string][] = [
-  ["Maya Shrestha", "Senior Counsellor"],
-  ["Rajan Adhikari", "Japan Education Advisor"],
-  ["Nisha Karki", "Documentation Officer"],
-  ["Suman Rai", "Visa Support Officer"],
-  ["Yuki Tanaka", "Language Advisor"],
+// [name, role, photo, photo width, photo height]
+const TEAM: readonly [string, string, string, number, number][] = [
+  ["Raju Gautam", "Managing Director", "/images/raju-gautam.webp", 380, 475],
+  [
+    "Mrs. Bhagawati Bhandari Gautam",
+    "Counsellor and Documentation Officer",
+    "/images/bhagawati-bhandari-gautam.webp",
+    580,
+    725,
+  ],
+];
+
+// Managing Director's message: client-approved text, keep it word for word.
+const MD_MESSAGE = [
+  "It is my great pleasure to welcome you to the official website of Tokyo Isesaki International Education Foundation Pvt. Ltd. For more than 10 years, I have been dedicated to Japanese language education and to guiding Nepalese students who want to pursue higher education and build successful careers in Japan. Throughout this journey, I have seen how studying in Japan transforms students' lives by developing their knowledge, skills, confidence and global perspective.",
+  "Our institution was founded with a clear vision: to promote quality Japanese language education in Nepal and to give reliable guidance to students who wish to pursue their academic and professional dreams in Japan. Tokyo, one of the world's leading cities, is a major centre for education, technology, business and culture. With excellent institutions, modern infrastructure and diverse opportunities, it is an attractive destination for Nepalese students. We give special priority to Tokyo, while also helping students explore suitable opportunities in other cities across Japan.",
+  "We support students throughout their study-abroad journey: Japanese language preparation, career counselling, school and college selection, admission procedures, documentation, COE and visa guidance, and pre-departure orientation. Our goal is not simply to send students abroad, but to help them build a successful and meaningful future.",
+  "We also believe that understanding Japanese culture is an essential part of learning the language. That is why we encourage students to experience Japanese traditions and lifestyle through activities such as the Tanabata Festival, sushi-making, origami, kanji quizzes, traditional Japanese dress and the Japanese tea ceremony.",
+  "Honesty, transparency, professionalism and student satisfaction are the foundations of our work. We believe that quality education, proper guidance, dedication and discipline are the keys to success.",
+  "Our long-term vision is to strengthen the educational and cultural relationship between Nepal and Japan, and to create new opportunities for Nepalese youth to achieve their dreams and build an international future.",
+  "Finally, I would like to express my sincere gratitude to all our students, parents, educational partners and well-wishers for their continued trust and support.",
+] as const;
+
+const MD_QUOTE =
+  "Our mission is not simply to teach the Japanese language; it is to turn students' dreams into reality and create opportunities for a brighter international future.";
+
+// [photo, width, height, alt text, caption, extra class]
+const GALLERY: readonly [string, number, number, string, string, string?][] = [
+  [
+    "/images/orientation-farewell-students.webp",
+    1614,
+    1069,
+    "Students and staff in red scarves posing in front of the Tokyo Isesaki Orientation & Farewell Programme banner",
+    "Orientation and Farewell Programme, 10th anniversary, 2082 Chaitra 20, City Square Banquet & Restaurant, Pokhara",
+  ],
+  [
+    "/images/teacher-training-japan-foundation.webp",
+    1422,
+    1071,
+    "A large group of Japanese language teachers posing in a hall beside a Japan Foundation banner",
+    "Japanese Language Teacher Training in Pokhara with the Japan Foundation",
+  ],
+  [
+    "/images/teacher-seminar-certificate.webp",
+    1618,
+    1084,
+    "Raju Gautam holding his certificate of participation next to the seminar trainer",
+    "Raju Gautam receiving his certificate at the Japanese Language Teacher's Seminar, 28 July 2025",
+  ],
+  [
+    "/images/tanabata-festival.webp",
+    601,
+    1075,
+    "Hanging colourful paper decorations on bamboo branches for Tanabata",
+    "Tanabata Festival celebration",
+    "gallery-img-top",
+  ],
+  [
+    "/images/orientation-farewell-team.webp",
+    1614,
+    1074,
+    "Tokyo Isesaki staff seated in front of students below the Orientation & Farewell Programme banner",
+    "Our team with students at the Orientation and Farewell Programme",
+  ],
 ];
 
 const VALUES: readonly [LucideIcon, string, string][] = [
@@ -34,10 +91,11 @@ const VALUES: readonly [LucideIcon, string, string][] = [
 ];
 
 const TRUST_STATS: readonly [string, string][] = [
-  ["500+", "Students guided"],
-  ["10+", "Institution connections"],
-  ["8", "Support stages"],
-  ["1:1", "Personal counselling"],
+  ["10+", "Years in Japanese language education"],
+  ["Free", "First counselling session"],
+  // Non-breaking spaces keep each "·" with the word before it when the line wraps.
+  ["NAT\u00a0· JLPT\u00a0· J-CERT", "Language exam preparation"],
+  ["MOEST 899", "Registered with the Ministry of Education"],
 ];
 
 export default function AboutPage() {
@@ -47,7 +105,8 @@ export default function AboutPage() {
         eyebrow="About Us"
         title="Helping Nepalese students reach their dreams in Japan."
         text="We combine personal care, informed guidance and a practical process to make international education feel clear and achievable."
-        image={IMAGES.group}
+        image="/images/orientation-farewell-team.webp"
+        imageAlt="Tokyo Isesaki team with students at the Orientation and Farewell Programme"
         path="/about"
       />
       <section className="section">
@@ -74,20 +133,61 @@ export default function AboutPage() {
           <div className="image-composition">
             <Image
               className="main-image"
-              src={IMAGES.group}
-              alt="Education advisors"
-              width={800}
-              height={600}
+              src="/images/orientation-farewell-students.webp"
+              alt="Students and staff gathered at the Tokyo Isesaki Orientation and Farewell Programme in Pokhara"
+              width={1614}
+              height={1069}
               sizes="(max-width: 760px) 100vw, 540px"
             />
             <Image
               className="floating-image"
-              src={IMAGES.study}
-              alt="Student counselling"
-              width={480}
-              height={320}
+              src="/images/teacher-training-japan-foundation.webp"
+              alt="Japanese language teachers at a Japan Foundation teacher training session in Pokhara"
+              width={1422}
+              height={1071}
               sizes="(max-width: 760px) 42vw, 240px"
             />
+          </div>
+        </div>
+      </section>
+      <section id="md-message" className="section msg-section msg-md">
+        <div className="container">
+          <div className="msg-grid msg-grid-md">
+            <figure className="msg-portrait msg-portrait-sm">
+              <div className="msg-portrait-frame">
+                <Image
+                  src="/images/raju-gautam.webp"
+                  alt="Portrait of Raju Gautam, Managing Director of Tokyo Isesaki"
+                  width={380}
+                  height={475}
+                  sizes="320px"
+                />
+              </div>
+              <figcaption>
+                <strong>Raju Gautam</strong>
+                <span>Managing Director</span>
+              </figcaption>
+            </figure>
+            <div className="msg-body">
+              <SectionTitle
+                eyebrow="Welcome"
+                title="Message from the Managing Director"
+              />
+              <div className="msg-letter">
+                {MD_MESSAGE.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+          <blockquote className="msg-quote">
+            <p>“{MD_QUOTE}”</p>
+          </blockquote>
+          <div className="msg-signature">
+            <p>With best wishes,</p>
+            <p className="msg-sign-name">Raju Gautam</p>
+            <p>Managing Director</p>
+            <p>Tokyo Isesaki International Education Foundation Pvt. Ltd.</p>
           </div>
         </div>
       </section>
@@ -147,7 +247,7 @@ export default function AboutPage() {
             eyebrow="Why students trust us"
             title="Focused experience. Personal attention. Clear progress."
           />
-          <div className="stats-grid light-stats">
+          <div className="stats-grid light-stats msg-stats">
             {TRUST_STATS.map(([n, l]) => (
               <div className="stat" key={l}>
                 <strong>{n}</strong>
@@ -164,21 +264,47 @@ export default function AboutPage() {
             eyebrow="People behind your journey"
             title="Meet our team"
           />
-          <div className="team-grid">
-            {TEAM.map(([n, r], i) => (
+          <div className="team-grid msg-team-grid">
+            {TEAM.map(([n, r, img, w, h]) => (
               <article key={n}>
                 <div className="team-photo">
                   <Image
-                    src={i % 2 ? IMAGES.student : IMAGES.student2}
-                    alt={n}
-                    width={400}
-                    height={500}
-                    sizes="(max-width: 420px) 100vw, (max-width: 760px) 50vw, (max-width: 1240px) 33vw, 230px"
+                    src={img}
+                    alt={`Portrait of ${n}, ${r}`}
+                    width={w}
+                    height={h}
+                    sizes="(max-width: 520px) calc(100vw - 40px), 280px"
                   />
                 </div>
                 <h3>{n}</h3>
                 <p>{r}</p>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section cream-section">
+        <div className="container">
+          <SectionTitle
+            center
+            eyebrow="Life at Tokyo Isesaki"
+            title="Activities and events"
+          />
+          <div className="gallery-grid">
+            {GALLERY.map(([src, w, h, alt, caption, extra]) => (
+              <figure className="gallery-item" key={src}>
+                <div className="gallery-frame">
+                  <Image
+                    className={extra}
+                    src={src}
+                    alt={alt}
+                    width={w}
+                    height={h}
+                    sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1024px) 50vw, 380px"
+                  />
+                </div>
+                <figcaption>{caption}</figcaption>
+              </figure>
             ))}
           </div>
         </div>

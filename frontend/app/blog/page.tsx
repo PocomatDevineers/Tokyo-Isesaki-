@@ -18,7 +18,7 @@ export default function BlogPage() {
         eyebrow="Blog & Insights"
         title="Clear guidance for a confident decision."
         text="Practical resources on study pathways, visas, language, scholarships and everyday life in Japan."
-        image={IMAGES.city}
+        image={IMAGES.notebook}
         path="/blog"
       />
       <BlogExplorer />

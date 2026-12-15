@@ -17,55 +17,55 @@ const COURSES: readonly [string, string, string, string][] = [
   [
     "Japanese Language",
     "Build fluency and prepare for academic progression.",
-    IMAGES.study,
+    IMAGES.brushWriting,
     "1–2 years",
   ],
   [
     "Vocational Courses",
     "Practical training connected to industry careers.",
-    IMAGES.campus,
+    IMAGES.classroom,
     "2 years",
   ],
   [
     "Business",
     "Explore international business, finance and entrepreneurship.",
-    IMAGES.city,
+    IMAGES.business,
     "2–4 years",
   ],
   [
     "IT & Technology",
     "Build skills in software, data, networks and digital innovation.",
-    IMAGES.group,
+    IMAGES.coding,
     "2–4 years",
   ],
   [
     "Engineering",
     "Learn in one of the world's leading technology economies.",
-    IMAGES.train,
+    IMAGES.robotics,
     "2–4 years",
   ],
   [
     "Hospitality",
     "Prepare for tourism, hotels, culinary and service leadership.",
-    IMAGES.tokyo,
+    IMAGES.hotelLobby,
     "2 years",
   ],
   [
     "Healthcare",
     "Explore care, health support and wellbeing pathways.",
-    IMAGES.student2,
+    IMAGES.healthcare,
     "2–4 years",
   ],
   [
     "Design",
     "Develop creative thinking across visual, product and digital design.",
-    IMAGES.sakura,
+    IMAGES.design,
     "2–4 years",
   ],
   [
     "Business Management",
     "Gain practical leadership and organisational capability.",
-    IMAGES.student,
+    IMAGES.presentation,
     "2–4 years",
   ],
 ];
@@ -77,7 +77,7 @@ export default function CoursesPage() {
         eyebrow="Courses"
         title="Choose a course. Create your direction."
         text="Explore programs that connect your interests with meaningful study and career opportunities in Japan."
-        image={IMAGES.study}
+        image={IMAGES.lectureHall}
         path="/courses"
       />
       <section className="section">

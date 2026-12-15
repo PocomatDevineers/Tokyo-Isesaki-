@@ -72,6 +72,7 @@ export default function StudyJapanPage() {
         eyebrow="Study in Japan"
         title="Learn globally. Live boldly. Build your future."
         text="A complete guide to the education, destinations, costs and opportunities awaiting international students in Japan."
+        image={IMAGES.fuji}
         path="/study-in-japan"
       />
       <section className="section">

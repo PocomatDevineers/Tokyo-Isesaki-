@@ -394,3 +394,90 @@ a.footer-contributor:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(200,16
   .footer-col>a:not(.footer-cta):hover,.footer-cta:hover svg,.socials a:hover,.footer-partner:hover .footer-partner-badge,.footer-partner:focus-visible .footer-partner-badge,.footer-partner:hover .footer-partner-badge img,.footer-contributor:hover,.footer-contributor:focus-visible,.footer-contributor:hover svg,.footer-partner:hover .footer-partner-name svg{transform:none}
 }
 /* Footer: partners + contributors (end) -------------------------------------- */
+/* Photos + messages (start) ------------------------------------------------ */
+.msg-section{scroll-margin-top:100px}
+.msg-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,84px);align-items:start}
+.msg-grid-md{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.msg-body{min-width:0}
+.msg-body .section-title{margin-bottom:26px}
+
+/* Portrait with caption */
+.msg-portrait{margin:0;width:100%;max-width:420px}
+.msg-portrait-sm{max-width:320px}
+.msg-portrait-frame{aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow);background:var(--cream)}
+.msg-portrait-frame img{width:100%;height:100%;object-fit:cover}
+.msg-portrait figcaption{margin-top:18px;padding-left:16px;border-left:3px solid var(--red)}
+.msg-portrait figcaption strong{display:block;font:750 18px/1.3 var(--font-manrope),"Manrope",sans-serif;color:var(--navy)}
+.msg-portrait figcaption span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+
+/* Letter text */
+.msg-letter p{font-size:16.5px;color:var(--ink);margin-bottom:16px;text-wrap:pretty}
+.msg-letter p:last-child{margin-bottom:0}
+
+/* Counsellor: four numbered points as a 2x2 grid of small cards */
+.msg-points{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.msg-points li{background:#fff;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);padding:20px 20px 22px;box-shadow:0 8px 24px rgba(23,32,51,.05)}
+.msg-point-num{display:block;font:800 24px/1 var(--font-manrope),"Manrope",sans-serif;color:var(--red);margin-bottom:12px;letter-spacing:-.5px}
+.msg-points p{font-size:14.5px;line-height:1.6;color:var(--muted);margin:0}
+.msg-points strong{color:var(--navy)}
+
+/* Signature, tagline, button */
+.msg-signature{margin-top:28px}
+.msg-signature p{margin:0;font-size:15px;color:var(--muted)}
+.msg-signature p:first-child{color:var(--ink);margin-bottom:8px}
+.msg-signature .msg-sign-name{font:750 18px/1.4 var(--font-manrope),"Manrope",sans-serif;color:var(--navy)}
+.msg-tagline{margin:18px 0 28px;font-style:italic;font-weight:600;color:var(--red)}
+
+/* Managing Director: full-width pull quote */
+.msg-quote{margin:56px 0 0;padding:6px 0 6px clamp(20px,3vw,36px);border-left:4px solid var(--red)}
+.msg-quote p{margin:0;font:600 clamp(21px,2.4vw,30px)/1.45 var(--font-manrope),"Manrope",sans-serif;color:var(--navy);letter-spacing:-.4px;text-wrap:balance}
+.msg-md .msg-signature{margin-top:32px}
+
+/* Visible keyboard focus inside the new sections */
+.msg-section a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* Team: centre the two real team cards */
+.team-grid.msg-team-grid{grid-template-columns:repeat(2,minmax(0,260px));justify-content:center;gap:28px}
+.msg-team-grid .team-photo img{object-position:center 20%}
+
+/* Stats with longer text */
+.msg-stats .stat{padding-inline:10px;justify-content:center}
+.msg-stats .stat strong{font-size:clamp(22px,2.3vw,30px);line-height:1.2;letter-spacing:-.5px;text-wrap:balance}
+.msg-stats .stat span{line-height:1.4;margin-top:6px;text-wrap:balance}
+
+/* Activities and events gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gallery-item{margin:0;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.gallery-frame{aspect-ratio:4/3;overflow:hidden;background:var(--line)}
+.gallery-frame img{width:100%;height:100%;object-fit:cover}
+/* The Tanabata photo is tall; this keeps the person and the decorations in the 4:3 frame. */
+.gallery-frame .gallery-img-top{object-position:center 40%}
+.gallery-item figcaption{padding:16px 18px 18px;font-size:14px;line-height:1.55;color:var(--muted)}
+
+@media (min-width:1025px){
+  .msg-portrait{position:sticky;top:110px}
+}
+@media (max-width:1024px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:761px) and (max-width:1024px){
+  .msg-points{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .msg-grid,.msg-grid-md{grid-template-columns:1fr;gap:36px}
+  .msg-portrait{margin-inline:auto}
+  .msg-quote{margin-top:40px}
+  .msg-stats .stat strong{font-size:20px}
+  .msg-stats .stat span{font-size:12px}
+}
+@media (max-width:600px){
+  .gallery-grid{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:520px){
+  .msg-points{grid-template-columns:1fr}
+  .team-grid.msg-team-grid{grid-template-columns:minmax(0,300px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .msg-section *,.gallery-item *{transition:none!important;animation:none!important}
+}
+/* Photos + messages (end) -------------------------------------------------- */

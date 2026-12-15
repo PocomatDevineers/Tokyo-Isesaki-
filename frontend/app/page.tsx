@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Clock3,
   MapPin,
-  Star,
 } from "lucide-react";
 import { ARTICLES, IMAGES, PATHWAYS, SERVICES } from "@/components/site-data";
 import {
@@ -17,18 +16,51 @@ import {
 } from "@/components/ui";
 
 const STATS: readonly [string, string][] = [
-  ["500+", "Students Guided"],
-  ["100+", "Successful Admissions"],
-  ["95%", "Visa Support Success"],
-  ["10+", "Institution Connections"],
+  ["10+", "Years in Japanese language education"],
+  ["Free", "First counselling session"],
+  // Non-breaking spaces keep each "·" with the word before it when the line wraps.
+  ["NAT\u00a0· JLPT\u00a0· J-CERT", "Language exam preparation"],
+  ["MOEST 899", "Registered with the Ministry of Education"],
 ];
+
+// Counsellor's message: client-approved text, keep it word for word.
+const COUNSELLOR_INTRO = [
+  "Dear Students,",
+  "Namaste and warm greetings from Tokyo Isesaki International Education Foundation, New Road, Pokhara.",
+  "If you are dreaming of studying in Japan, you are already on the right path. Japan offers more than world-class education. It teaches discipline and respect, opens real opportunities, and helps you build a bright future for yourself and your family.",
+  "As your Counsellor and Documentation Officer, I am here to guide you at every step.",
+] as const;
+
+const COUNSELLOR_POINTS: readonly [string, string][] = [
+  [
+    "Choosing the right path",
+    "We help you choose the right Japanese language school, college or university for your academic background, your goals and your budget, not simply what is popular.",
+  ],
+  [
+    "Japanese language preparation",
+    "We guide your NAT, JLPT and J-CERT preparation, so you can meet your language requirement with confidence and settle into life in Japan more easily.",
+  ],
+  [
+    "Complete documentation support",
+    "From academic and financial documents and the affidavit to the COE application and visa interview preparation, we check every paper carefully so you can apply with confidence.",
+  ],
+  [
+    "Honest guidance",
+    "We believe in transparent counselling. We tell you the real cost, process, timeline and job opportunities in Japan. No false promises, only honest guidance.",
+  ],
+];
+
+const COUNSELLOR_CLOSING = [
+  "Studying in Japan takes patience, hard work and the right guidance. If you are serious, disciplined and ready to learn, a wonderful future is waiting for you in Japan.",
+  "Please visit us for a free counselling session. Bring your academic documents and your questions, and we will plan your journey together.",
+] as const;
 
 const POPULAR_DESTINATIONS: readonly [string, string, string][] = [
   ["Tokyo", IMAGES.tokyo, "Global, fast-paced, connected"],
-  ["Kyoto", IMAGES.sakura, "Historic, creative, inspiring"],
-  ["Osaka", IMAGES.city, "Friendly, vibrant, entrepreneurial"],
-  ["Nagoya", IMAGES.train, "Innovative, practical, affordable"],
-  ["Fukuoka", IMAGES.campus, "Relaxed, youthful, welcoming"],
+  ["Kyoto", IMAGES.kyoto, "Historic, creative, inspiring"],
+  ["Osaka", IMAGES.osaka, "Friendly, vibrant, entrepreneurial"],
+  ["Nagoya", IMAGES.nagoya, "Innovative, practical, affordable"],
+  ["Fukuoka", IMAGES.fukuoka, "Relaxed, youthful, welcoming"],
 ];
 
 const TIMELINE_STEPS = [
@@ -96,12 +128,13 @@ export default function HomePage() {
                 loading="eager"
                 sizes="40px"
               />
-              <span>500+</span>
+              <span>10+</span>
             </div>
             <p>
-              <strong>Helping Nepali students</strong>
+              <strong>Years of guidance</strong>
               <br />
-              turn Japan study &amp; career dreams into reality.
+              helping Nepali students turn Japan study &amp; career dreams
+              into reality.
             </p>
           </div>
         </div>
@@ -115,7 +148,7 @@ export default function HomePage() {
       </section>
 
       <section className="stats-section">
-        <div className="container stats-grid">
+        <div className="container stats-grid msg-stats">
           {STATS.map(([n, l]) => (
             <div className="stat" key={l}>
               <strong>{n}</strong>
@@ -158,16 +191,16 @@ export default function HomePage() {
           <div className="image-composition">
             <Image
               className="main-image"
-              src={IMAGES.tokyo}
-              alt="Tokyo skyline"
+              src={IMAGES.pagodaFuji}
+              alt="Chureito Pagoda overlooking Fujiyoshida with Mount Fuji behind"
               width={800}
               height={600}
               sizes="(max-width: 760px) 100vw, 540px"
             />
             <Image
               className="floating-image"
-              src={IMAGES.sakura}
-              alt="Cherry blossoms"
+              src={IMAGES.autumnGarden}
+              alt="Japanese garden pond in autumn colours"
               width={480}
               height={320}
               sizes="(max-width: 760px) 42vw, 240px"
@@ -339,53 +372,65 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section testimonial-section">
-        <div className="container testimonial-grid">
-          <div>
-            <SectionTitle
-              light
-              eyebrow="Student success"
-              title="Dreams that crossed borders"
-              text="Real students, determined journeys and support that made the next step possible."
-            />
-            <blockquote>
-              “Tokyo Isesaki guided me through every step of my application.
-              Their counselling and documentation support made my journey much
-              easier.”
-            </blockquote>
-            <div className="student-meta">
+      <section className="section cream-section msg-section msg-counsellor">
+        <div className="container msg-grid">
+          <figure className="msg-portrait">
+            <div className="msg-portrait-frame">
               <Image
-                src={IMAGES.student2}
-                alt="Aarati Shrestha"
-                width={50}
-                height={50}
-                sizes="50px"
+                src="/images/bhagawati-bhandari-gautam.webp"
+                alt="Portrait of Mrs. Bhagawati Bhandari Gautam, Counsellor and Documentation Officer at Tokyo Isesaki"
+                width={580}
+                height={725}
+                sizes="(max-width: 760px) calc(100vw - 40px), 420px"
               />
-              <div>
-                <strong>Aarati Shrestha</strong>
-                <span>Japanese Language Program · Tokyo</span>
-              </div>
             </div>
-            <ButtonLink to="/success-stories" variant="outline">
-              Read more stories
-            </ButtonLink>
-          </div>
-          <div className="testimonial-photo">
-            <Image
-              src={IMAGES.student2}
-              alt="Student in Japan"
-              width={720}
-              height={840}
-              sizes="(max-width: 960px) 100vw, 480px"
+            <figcaption>
+              <strong>Mrs. Bhagawati Bhandari Gautam</strong>
+              <span>Counsellor and Documentation Officer</span>
+            </figcaption>
+          </figure>
+          <div className="msg-body">
+            <SectionTitle
+              eyebrow="From our counselling desk"
+              title="A message from your counsellor"
             />
-            <div className="quote-badge">
-              <Star fill="currentColor" />
-              <span>
-                Trusted by students
-                <br />
-                <strong>4.9/5 experience</strong>
-              </span>
+            <div className="msg-letter">
+              {COUNSELLOR_INTRO.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             </div>
+            <ol className="msg-points">
+              {COUNSELLOR_POINTS.map(([title, text], i) => (
+                <li key={title}>
+                  <span className="msg-point-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p>
+                    <strong>{title}</strong> — {text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <div className="msg-letter">
+              {COUNSELLOR_CLOSING.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+            <div className="msg-signature">
+              <p>With best wishes,</p>
+              <p className="msg-sign-name">Mrs. Bhagawati Bhandari Gautam</p>
+              <p>Counsellor and Documentation Officer</p>
+              <p>
+                Tokyo Isesaki International Education Foundation, New Road,
+                Pokhara
+              </p>
+            </div>
+            <p className="msg-tagline">
+              Your Dream, Our Guidance — Let&apos;s Go to Japan Together.
+            </p>
+            <ButtonLink to="/contact#book">
+              Book a free counselling session
+            </ButtonLink>
           </div>
         </div>
       </section>
@@ -401,8 +446,8 @@ export default function HomePage() {
           <div className="life-collage">
             <figure className="large">
               <Image
-                src={IMAGES.station}
-                alt="Japan transport"
+                src={IMAGES.shinkansen}
+                alt="Shinkansen bullet train arriving at a station platform"
                 fill
                 sizes="(max-width: 760px) 100vw, 450px"
               />
@@ -410,8 +455,8 @@ export default function HomePage() {
             </figure>
             <figure>
               <Image
-                src={IMAGES.study}
-                alt="Student studying"
+                src={IMAGES.library}
+                alt="Students studying together in a library"
                 fill
                 sizes="(max-width: 760px) 50vw, 360px"
               />
@@ -419,8 +464,8 @@ export default function HomePage() {
             </figure>
             <figure>
               <Image
-                src={IMAGES.sakura}
-                alt="Cherry blossoms"
+                src={IMAGES.lanternFestival}
+                alt="Glowing paper lanterns at a Japanese night festival"
                 fill
                 sizes="(max-width: 760px) 50vw, 360px"
               />
@@ -428,8 +473,8 @@ export default function HomePage() {
             </figure>
             <figure className="wide">
               <Image
-                src={IMAGES.train}
-                alt="Japan train"
+                src={IMAGES.shibuyaCrossing}
+                alt="Crowds crossing the Shibuya scramble crossing in Tokyo"
                 fill
                 sizes="(max-width: 760px) 100vw, 720px"
               />

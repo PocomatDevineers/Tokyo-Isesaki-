@@ -32,7 +32,7 @@ const STORIES: readonly [string, string, string, string, string][] = [
     "Business Management",
     "Fukuoka",
     "My parents and I always knew the next step. That made a big journey feel manageable.",
-    IMAGES.study,
+    IMAGES.bookshelfStudy,
   ],
 ];
 
@@ -43,7 +43,8 @@ export default function SuccessPage() {
         eyebrow="Success Stories"
         title="Every journey begins with a brave decision."
         text="Meet students who turned thoughtful planning, preparation and determination into a new beginning in Japan."
-        image={IMAGES.hero}
+        image="/images/orientation-farewell-students.webp"
+        imageAlt="Students and staff at the Tokyo Isesaki Orientation and Farewell Programme"
         path="/success-stories"
       />
       <section className="section">
