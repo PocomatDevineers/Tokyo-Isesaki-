@@ -504,3 +504,204 @@ a.footer-contributor:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(200,16
   .msg-card:hover .msg-card-link svg,.msg-card-link:focus-visible svg{transform:none}
 }
 /* Leadership messages (end) ------------------------------------------------ */
+/* Brand green theme (start) ------------------------------------------------- */
+/* The site is mostly green (logo green #027a3c). Red is a small accent only:
+   the short dash before section eyebrows, required-field markers and form errors.
+   These rules override earlier ones; the earlier rules are left as they are. */
+
+/* 1. Tokens */
+:root{
+  --green:#027a3c;--green-hover:#01602f;--green-deep:#0b3a24;--green-darkest:#08301f;
+  --green-50:#f3f8f5;--green-100:#e6f2ea;
+  --on-dark:#cfe3d6;--on-dark-muted:#a9c2b3;--on-dark-accent:#7fd1a0;
+  --navy:#10261a;--ink:#2f3d35;--muted:#5b6b62;--cream:#f3f8f5;--line:#dfe8e2;
+  --shadow:0 18px 45px rgba(8,48,31,.10);
+  --card-shadow-hover:0 24px 55px rgba(8,48,31,.15);
+}
+::selection{background:var(--green-100);color:var(--navy)}
+body{background:#fff}
+.skip-link{background:var(--green-deep)}
+
+/* 2. Top bar and header */
+.topbar{background:var(--green);color:#fff;border-bottom-color:rgba(255,255,255,.14)}
+.topbar svg{color:#fff}
+.topbar-badge{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
+.topbar-social:hover{background:#fff;border-color:#fff;color:var(--green-deep)}
+.header{box-shadow:0 8px 30px rgba(8,48,31,.06)}
+.header:before{background:linear-gradient(90deg,var(--green) 0 7%,transparent 7% 88%,var(--green) 88% 100%)}
+.desktop-nav a:after{background:var(--green)}
+.desktop-nav a:hover,.desktop-nav a.active,.mobile-nav>a.active,.mobile-nav>a:not(.btn):hover{color:var(--green)}
+
+/* 3. Buttons: one style site-wide */
+.btn,.btn-small,.school-card .btn{min-height:48px}
+.btn{font-weight:700;border:2px solid transparent;transition:transform .3s ease,box-shadow .3s ease,background .3s ease,color .3s ease,border-color .3s ease}
+.btn svg{flex:none;transition:transform .3s ease}
+.btn:hover svg{transform:translateX(4px)}
+.btn-primary,.card-body a.btn-primary{color:#fff;background:var(--green);border-color:var(--green);box-shadow:0 10px 24px rgba(2,122,60,.22)}
+.btn-primary:hover{background:var(--green-hover);border-color:var(--green-hover)}
+.btn-primary:active{background:#014a24;border-color:#014a24}
+.btn-secondary,.btn-outline,.card-body a.btn-secondary{color:var(--green);background:transparent;border-color:var(--green);box-shadow:none}
+.btn-secondary:hover,.btn-outline:hover,.card-body a.btn-secondary:hover{color:#fff;background:var(--green);border-color:var(--green)}
+.btn-white{color:var(--green-deep);background:#fff;border-color:#fff}
+.btn-white:hover{color:var(--green-deep);background:var(--green-100);border-color:var(--green-100)}
+/* On deep green / green backgrounds */
+:is(.dark-section,.map-section,.cta-band,.footer) .btn-primary{color:var(--green-deep);background:#fff;border-color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+:is(.dark-section,.map-section,.cta-band,.footer) .btn-primary:hover{background:var(--green-100);border-color:var(--green-100)}
+:is(.dark-section,.map-section,.cta-band,.footer,.home-hero,.page-hero) .btn-outline{color:#fff;background:transparent;border-color:rgba(255,255,255,.7)}
+:is(.dark-section,.map-section,.cta-band,.footer,.home-hero,.page-hero) .btn-outline:hover{color:var(--green-deep);background:#fff;border-color:#fff}
+.categories button{transition:background .3s ease,border-color .3s ease,color .3s ease}
+.categories button:hover{border-color:var(--green);color:var(--green)}
+.categories button.active{background:var(--green);border-color:var(--green);color:#fff}
+
+/* 4. Text links */
+.feature-card a,.card-body a:not(.btn),.service-detail a,.article-card a:not(.btn),.partner-card a,.contact-ext-links a,.msg-card-link,
+main :is(p,li) a:not(.btn){color:var(--green);text-underline-offset:3px}
+.feature-card a:hover,.card-body a:not(.btn):hover,.service-detail a:hover,.article-card a:not(.btn):hover,.partner-card a:hover,.contact-ext-links a:hover,.msg-card-link:hover,
+main :is(p,li) a:not(.btn):hover{text-decoration:underline}
+:is(.dark-section,.map-section,.cta-band,.home-hero,.page-hero) :is(p,li) a:not(.btn){color:var(--on-dark-accent)}
+
+/* 5. Eyebrows: green text, small red dash (green-tinted on dark) */
+.eyebrow{color:var(--green)}
+.eyebrow.light-pill{color:#fff}
+.section-title .eyebrow:before,.section-title.center .eyebrow:after{width:28px;height:3px;border-radius:2px;margin-top:-1.5px;background:var(--red)}
+.section-title .eyebrow{padding-left:38px}
+.section-title.center .eyebrow{padding-right:38px}
+.section-title.light .eyebrow{color:var(--on-dark-accent)}
+.section-title.light .eyebrow:before,.section-title.light.center .eyebrow:after{background:var(--on-dark-accent)}
+.section-title.light p{color:var(--on-dark);opacity:1}
+@media(max-width:760px){
+  .section-title .eyebrow{padding-left:30px}
+  .section-title.center .eyebrow{padding-right:30px}
+  .section-title .eyebrow:before,.section-title.center .eyebrow:after{width:20px}
+}
+
+/* 6. Icons, ticks and numbers */
+.icon-box{border-radius:50%;background:var(--green-100);color:var(--green);box-shadow:none}
+.check-list svg,.service-strip svg,.info-grid svg,.contact-cards svg,.map-pin svg,.booking-benefits svg,.journey-mini svg,.hero-note>svg,.story-program,.vertical-japanese,.mission-grid span{color:var(--green)}
+.stat strong,.msg-point-num{color:var(--green)}
+.timeline-step span{border-color:var(--green);color:var(--green);box-shadow:0 0 0 7px #fff,0 7px 18px rgba(2,122,60,.15)}
+.large-timeline article>span{background:var(--green-100);color:var(--green)}
+.value-pills span{background:var(--green-100);color:var(--green)}
+.progress i{background:var(--green)}
+.feature-card:before,.service-detail:before,.info-grid article:before{background:linear-gradient(90deg,var(--green),var(--on-dark-accent))}
+.testimonial-grid blockquote{border-left-color:var(--green)}
+.article-card .image-wrap>span{color:var(--green)}
+
+/* 7. Section backgrounds */
+.cream-section{background-color:var(--green-50);background-image:linear-gradient(rgba(2,122,60,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(2,122,60,.025) 1px,transparent 1px)}
+.dark-section,.map-section,.testimonial-section{color:#fff;background:radial-gradient(circle at 88% 15%,rgba(127,209,160,.12),transparent 23%),var(--green-deep)}
+.dark-section .stat strong{color:var(--on-dark-accent)}
+.light-stats .stat span{color:var(--on-dark)}
+.light-stats .stat{border-color:rgba(255,255,255,.16)}
+.office-map{background:var(--green-50);border-top-color:var(--line)}
+.filter-panel{background:rgba(243,248,245,.94);box-shadow:0 12px 40px rgba(8,48,31,.08)}
+.service-strip{background:var(--line);border-color:var(--line);box-shadow:0 12px 35px rgba(8,48,31,.07)}
+.stats-section{box-shadow:0 18px 45px rgba(8,48,31,.05)}
+
+/* 8. Heroes: green overlay keeps white text readable */
+.hero-overlay{background:linear-gradient(90deg,rgba(8,48,31,.92) 0%,rgba(8,48,31,.72) 50%,rgba(8,48,31,.15) 85%)}
+.page-hero-overlay{background:linear-gradient(90deg,rgba(8,48,31,.94) 0%,rgba(8,48,31,.72) 50%,rgba(8,48,31,.15) 85%)}
+.home-hero:after{background:linear-gradient(transparent,rgba(8,48,31,.2))}
+.hero-sun{border-color:rgba(127,209,160,.12)}
+.sun-disc{border-color:rgba(127,209,160,.2)}
+.hero-content h1 span{color:var(--on-dark-accent)}
+.hero-content>p{color:var(--on-dark);border-left-color:var(--on-dark-accent)}
+.hero-trust p{color:var(--on-dark)}
+.avatar-stack img,.avatar-stack span{border-color:var(--green-deep)}
+.page-hero{border-bottom-color:var(--green)}
+.page-hero-content{border-left-color:var(--on-dark-accent)}
+.breadcrumbs{background:rgba(8,48,31,.4);color:var(--on-dark)}
+
+/* 9. Cards: one style */
+:is(.feature-card,.image-card,.article-card,.school-card,.service-detail,.info-grid article,.mission-grid article,.partner-card,.msg-card,.gallery-item){background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+:is(.feature-card,.image-card,.article-card,.school-card,.service-detail,.info-grid article,.mission-grid article,.partner-card,.msg-card,.gallery-item):hover,.msg-card:has(.msg-card-link:focus-visible){transform:translateY(-3px);border-color:var(--green-100);box-shadow:var(--card-shadow-hover)}
+.mission-grid article.featured{background:linear-gradient(145deg,var(--green),var(--green-hover));border-color:var(--green);color:#fff;box-shadow:0 18px 40px rgba(2,122,60,.22)}
+.mission-grid .featured span{color:#fff}
+.mission-grid .featured p{color:#e6f2ea}
+.partner-logo,.school-logo{background:var(--green-deep)}
+.partner-logo span{color:var(--on-dark-accent)}
+.school-logo{box-shadow:0 7px 16px rgba(8,48,31,.2)}
+.msg-points li{box-shadow:0 8px 24px rgba(8,48,31,.05)}
+.featured-article{box-shadow:0 18px 50px rgba(8,48,31,.09);border-color:var(--line)}
+.life-collage figure{box-shadow:0 12px 32px rgba(8,48,31,.12)}
+.life-collage figcaption{background:rgba(8,48,31,.85)}
+.destination-card:after{background:linear-gradient(transparent,rgba(8,48,31,.92))}
+.city-card:after{background:linear-gradient(transparent,var(--green-darkest))}
+.destination-card span,.city-card span{color:var(--on-dark-accent)}
+.destination-card p,.city-card p{color:var(--on-dark)}
+.rounded-media{box-shadow:20px 20px 0 var(--green-100)}
+.story-card>img{box-shadow:22px 22px 0 var(--green-100)}
+.story-card.reverse>img{box-shadow:-22px 22px 0 var(--green-100)}
+@media(max-width:760px){
+  .rounded-media,.story-card>img,.story-card.reverse>img{box-shadow:10px 10px 0 var(--green-100)}
+}
+
+/* 10. Leadership messages */
+.msg-tagline{color:var(--green)}
+.msg-portrait figcaption,.msg-quote,.msg-card-quote{border-left-color:var(--green)}
+
+/* 11. CTA band (logo green, so each page has at most one deep green section) */
+.cta-band{background:radial-gradient(circle at 86% 20%,rgba(255,255,255,.14),transparent 18%),linear-gradient(125deg,var(--green-hover),var(--green) 60%)}
+.cta-inner p{color:#fff}
+
+/* 12. Form */
+.form-card{border-top-color:var(--green);box-shadow:0 24px 65px rgba(8,48,31,.12)}
+.form-grid input,.form-grid select,.form-grid textarea{border-color:var(--line)}
+.form-grid input:hover,.form-grid select:hover,.form-grid textarea:hover{border-color:#b9cbbf}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(2,122,60,.15)}
+.form-grid label:has(:required)>span::after{content:" *";content:" *"/"";color:var(--red);font-weight:800}
+.form-grid :user-invalid,.form-grid :user-invalid:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.12)}
+.form-success{color:var(--green)}
+
+/* 13. Footer */
+.footer{background:linear-gradient(145deg,var(--green-darkest),var(--green-deep));color:var(--on-dark)}
+.footer-col h3,.footer-card h3{color:#fff}
+.footer-col a:hover,.footer-bottom a:hover{color:#fff}
+.footer-bottom{border-top-color:rgba(255,255,255,.12);color:var(--on-dark-muted)}
+.footer-credits{border-top-color:rgba(255,255,255,.12)}
+.footer-cta{color:var(--on-dark-accent)!important}
+.socials a{border-color:rgba(255,255,255,.2)}
+.socials a:hover,.socials a:focus-visible{color:var(--green-darkest);background:var(--on-dark-accent);border-color:var(--on-dark-accent)}
+.footer-quote-jp:before{background:linear-gradient(90deg,transparent,var(--on-dark-accent))}
+.footer-quote-jp:after{background:linear-gradient(90deg,var(--on-dark-accent),transparent)}
+.footer-quote-en{color:var(--on-dark)}
+.footer-quote figcaption{color:var(--on-dark-accent)}
+.footer-card{border-color:rgba(255,255,255,.12)}
+.footer-card:hover{border-color:rgba(127,209,160,.35)}
+/* Kept green, not red: red must never sit on a green background. */
+.footer-card h3:before{width:28px;height:3px;background:var(--on-dark-accent)}
+.footer-card-note{color:var(--on-dark-muted)}
+.footer-partner{color:var(--on-dark)}
+.footer-partner:hover .footer-partner-badge,.footer-partner:focus-visible .footer-partner-badge{box-shadow:0 0 0 3px var(--on-dark-accent),0 14px 30px rgba(0,0,0,.3)}
+.footer-contributor{border-color:rgba(255,255,255,.14);color:#fff}
+.contributor-initials{background:rgba(127,209,160,.14);border-color:rgba(127,209,160,.4);color:var(--on-dark-accent)}
+.footer-contributor:hover,.footer-contributor:focus-visible{border-color:rgba(127,209,160,.5);background:rgba(127,209,160,.08)}
+.footer-contributor:hover .contributor-initials,.footer-contributor:focus-visible .contributor-initials{background:var(--on-dark-accent);border-color:var(--on-dark-accent);color:var(--green-darkest)}
+a.footer-contributor:hover{box-shadow:0 10px 24px rgba(0,0,0,.22)}
+a.footer-contributor:focus-visible{box-shadow:0 0 0 3px var(--on-dark-accent)}
+.footer-contributor svg{color:var(--on-dark-accent)}
+
+/* 14. Home promo banner */
+.promo-section{padding:40px 0;background:#fff}
+.promo-banner{display:block;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .3s ease,transform .3s ease}
+.promo-banner img{display:block;width:100%;height:auto}
+.promo-banner:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--green),var(--card-shadow-hover)}
+@media(max-width:760px){
+  .promo-section{padding:24px 0}
+  .promo-banner{border-radius:12px}
+}
+
+/* 15. Keyboard focus: green ring on light backgrounds, white on green ones */
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.msg-section a:focus-visible,.msg-card-link:focus-visible::after{outline-color:var(--green)}
+:is(.topbar,.dark-section,.map-section,.cta-band,.footer,.home-hero,.page-hero) :focus-visible{outline-color:#fff}
+
+/* 16. Reduced motion: no hover movement or transitions from this block */
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn svg,.categories button,.promo-banner,
+  :is(.feature-card,.image-card,.article-card,.school-card,.service-detail,.info-grid article,.mission-grid article,.partner-card,.msg-card,.gallery-item){transition:none}
+  .btn:hover,.btn:hover svg,.promo-banner:hover,
+  :is(.feature-card,.image-card,.article-card,.school-card,.service-detail,.info-grid article,.mission-grid article,.partner-card,.msg-card,.gallery-item):hover,
+  .msg-card:has(.msg-card-link:focus-visible){transform:none}
+}
+/* Brand green theme (end) --------------------------------------------------- */

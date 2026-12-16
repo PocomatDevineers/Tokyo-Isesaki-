@@ -8,6 +8,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { ARTICLES, IMAGES, PATHWAYS, SERVICES } from "@/components/site-data";
+import studyInJapanBanner from "@/public/images/study-in-japan-banner.webp";
 import {
   ArticleCard,
   ButtonLink,
@@ -146,6 +147,19 @@ export default function HomePage() {
             <strong>MOEST 2082/83 Registered</strong>
             <small>Reg. No. 899 · Pokhara, Nepal</small>
           </div>
+        </div>
+      </section>
+
+      <section className="promo-section" aria-label="Study in Japan">
+        <div className="container">
+          <Link href="/contact" className="promo-banner">
+            <Image
+              src={studyInJapanBanner}
+              alt="Study in Japan with Tokyo Isesaki International Education Foundation: Japanese language, NAT and JLPT preparation, college and city of your choice, and IELTS classes. Contact us."
+              loading="lazy"
+              sizes="(max-width: 1240px) calc(100vw - 40px), 1180px"
+            />
+          </Link>
         </div>
       </section>
 

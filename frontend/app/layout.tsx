@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#172033",
+  themeColor: "#027a3c",
 };
 
 const organizationJsonLd = JSON.stringify(getOrganizationJsonLd());
