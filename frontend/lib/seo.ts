@@ -11,7 +11,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const DEFAULT_DESCRIPTION =
-  "Tokyo Isesaki International Education Foundation Pvt. Ltd. (MOEST 2082/83 Reg. No. 899) in New Road, Pokhara offers Japanese language classes (JLPT/NAT) and trusted Japan study & work visa counselling.";
+  "Tokyo Isesaki International Education Foundation Pvt. Ltd. (MOEST 2072/73 Reg. No. 899) in New Road, Pokhara offers Japanese language classes (JLPT/NAT) and trusted Japan study & work visa counselling.";
 
 export const CORE_KEYWORDS = [
   "Tokyo Isesaki",
@@ -103,7 +103,7 @@ export function getOrganizationJsonLd() {
         priceRange: "$$",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Near Baby Land, Ward 9, New Road",
+          streetAddress: "Ward 9, New Road",
           addressLocality: "Pokhara",
           addressRegion: "Gandaki Province",
           postalCode: "33700",

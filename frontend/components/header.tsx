@@ -49,7 +49,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
         <div className="container topbar-inner">
           <div className="topbar-left">
             <span className="topbar-item topbar-address">
-              <MapPin size={13} /> Near Baby Land, Ward 9, New Road, Pokhara
+              <MapPin size={13} /> Ward 9, New Road, Pokhara
             </span>
             <span className="topbar-divider topbar-hours" aria-hidden="true" />
             <span className="topbar-item topbar-hours">
@@ -57,7 +57,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
             </span>
           </div>
           <span className="topbar-badge">
-            <BadgeCheck size={13} /> MOEST 2082/83 · Reg. No. 899
+            <BadgeCheck size={13} /> MOEST 2072/73 · Reg. No. 899
           </span>
           <div className="topbar-right">
             <span className="topbar-item">

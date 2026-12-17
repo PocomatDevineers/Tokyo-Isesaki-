@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Learn about Tokyo Isesaki International Education Foundation Pvt. Ltd. (MOEST 2082/83 Reg. No. 899) in New Road, Pokhara—our mission, values, and Japan study advisors.",
+    "Learn about Tokyo Isesaki International Education Foundation Pvt. Ltd. (MOEST 2072/73 Reg. No. 899) in New Road, Pokhara—our mission, values, and Japan study advisors.",
   path: "/about",
 });
 
@@ -135,7 +135,7 @@ export default function AboutPage() {
             <SectionTitle
               eyebrow="Overview & Registration"
               title="Built around one belief: good guidance changes lives."
-              text="Tokyo Isesaki International Education Foundation Pvt. Ltd. is a MOEST 2082/83 registered institution (Reg. No. 899) located Near Baby Land, Ward 9, New Road, Pokhara, Gandaki Province 33700."
+              text="Tokyo Isesaki International Education Foundation Pvt. Ltd. is a MOEST 2072/73 registered institution (Reg. No. 899) located at Ward 9, New Road, Pokhara, Gandaki Province 33700."
             />
             <p className="lead-copy">
               Specialising in Japanese language teaching and Japan study &amp;
@@ -144,7 +144,7 @@ export default function AboutPage() {
               dependable guidance at every stage.
             </p>
             <div className="value-pills">
-              <span>MOEST 2082/83 · Reg. No. 899</span>
+              <span>MOEST 2072/73 · Reg. No. 899</span>
               <span>Japanese Language Teaching</span>
               <span>Study &amp; Work Counselling</span>
               <span>New Road, Pokhara</span>

@@ -681,16 +681,6 @@ a.footer-contributor:hover{box-shadow:0 10px 24px rgba(0,0,0,.22)}
 a.footer-contributor:focus-visible{box-shadow:0 0 0 3px var(--on-dark-accent)}
 .footer-contributor svg{color:var(--on-dark-accent)}
 
-/* 14. Home promo banner */
-.promo-section{padding:40px 0;background:#fff}
-.promo-banner{display:block;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .3s ease,transform .3s ease}
-.promo-banner img{display:block;width:100%;height:auto}
-.promo-banner:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--green),var(--card-shadow-hover)}
-@media(max-width:760px){
-  .promo-section{padding:24px 0}
-  .promo-banner{border-radius:12px}
-}
-
 /* 15. Keyboard focus: green ring on light backgrounds, white on green ones */
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .msg-section a:focus-visible,.msg-card-link:focus-visible::after{outline-color:var(--green)}
@@ -698,10 +688,42 @@ a.footer-contributor:focus-visible{box-shadow:0 0 0 3px var(--on-dark-accent)}
 
 /* 16. Reduced motion: no hover movement or transitions from this block */
 @media (prefers-reduced-motion:reduce){
-  .btn,.btn svg,.categories button,.promo-banner,
+  .btn,.btn svg,.categories button,
   :is(.feature-card,.image-card,.article-card,.school-card,.service-detail,.info-grid article,.mission-grid article,.partner-card,.msg-card,.gallery-item){transition:none}
-  .btn:hover,.btn:hover svg,.promo-banner:hover,
+  .btn:hover,.btn:hover svg,
   :is(.feature-card,.image-card,.article-card,.school-card,.service-detail,.info-grid article,.mission-grid article,.partner-card,.msg-card,.gallery-item):hover,
   .msg-card:has(.msg-card-link:focus-visible){transform:none}
 }
 /* Brand green theme (end) --------------------------------------------------- */
+
+/* Home hero: Nepali eyebrow and check list (start) ------------------------- */
+/* Group photo: keep the faces (upper-middle of the photo) in frame at every width. */
+.hero-image img{object-position:center 30%}
+/* Same look as the eyebrow on dark sections (.section-title.light): light green text and dash. */
+.hero-eyebrow-ne{position:relative;display:block;padding-left:38px;margin:8px 0 0;color:var(--on-dark-accent);font-size:16px;font-weight:700;line-height:1.6}
+.hero-eyebrow-ne:before{content:"";position:absolute;left:0;top:50%;width:28px;height:3px;border-radius:2px;margin-top:-1.5px;background:var(--on-dark-accent)}
+[lang="ne"]{font-family:var(--font-dm-sans),"DM Sans","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif}
+.hero-points{list-style:none;margin:-14px 0 30px;padding:0;display:grid;gap:10px}
+.hero-points li{display:flex;align-items:flex-start;gap:10px;color:#fff;font-size:16px;font-weight:600;line-height:1.45}
+.hero-points svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--on-dark-accent)}
+@media(max-width:760px){
+  .hero-eyebrow-ne{padding-left:30px;font-size:15px}
+  .hero-eyebrow-ne:before{width:20px}
+  .hero-content>p{margin-bottom:24px}
+  .hero-points{margin:-8px 0 24px;gap:8px}
+  .hero-points li{font-size:15px}
+}
+/* Home hero: Nepali eyebrow and check list (end) --------------------------- */
+
+/* Enquiry form: sending, error and success states (start) ------------------ */
+.form-grid [aria-invalid="true"],.form-grid [aria-invalid="true"]:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.12)}
+.enquiry-field-error{display:block;margin-top:6px;color:var(--red);font-size:12px;font-weight:600;line-height:1.4}
+.enquiry-alert{padding:12px 14px;border:1px solid var(--red);border-left-width:4px;border-radius:9px;background:#fdf2f4;color:#8f0b21;font-size:14px;font-weight:600;line-height:1.5}
+.enquiry-alert:focus{outline:none}
+.enquiry-alert:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn[disabled]{opacity:.7;cursor:progress;transform:none}
+.form-success{font-weight:600}
+.form-success:focus{outline:none}
+/* Empty live region: kept in the page so screen readers announce the message, but takes no space. */
+.form-success:empty{position:absolute;width:1px;height:1px;overflow:hidden}
+/* Enquiry form: sending, error and success states (end) -------------------- */

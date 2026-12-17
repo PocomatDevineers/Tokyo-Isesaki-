@@ -8,13 +8,20 @@ import {
   MapPin,
 } from "lucide-react";
 import { ARTICLES, IMAGES, PATHWAYS, SERVICES } from "@/components/site-data";
-import studyInJapanBanner from "@/public/images/study-in-japan-banner.webp";
 import {
   ArticleCard,
   ButtonLink,
   CtaBand,
   SectionTitle,
 } from "@/components/ui";
+
+// Hero check list. The IELTS line is still to be confirmed by the client:
+// delete it if IELTS / English classes are not offered.
+const HERO_POINTS = [
+  "Japanese language, NAT and JLPT preparation classes",
+  "Apply to the college and city of your choice",
+  "IELTS and English language classes",
+] as const;
 
 const STATS: readonly [string, string][] = [
   ["10+", "Years in Japanese language education"],
@@ -83,8 +90,8 @@ export default function HomePage() {
       <section className="home-hero">
         <div className="hero-image">
           <Image
-            src={IMAGES.hero}
-            alt="Tokyo skyline glowing at blue hour"
+            src="/images/orientation-farewell-students.webp"
+            alt="Tokyo Isesaki students and staff at the Orientation and Farewell Programme"
             fill
             loading="eager"
             fetchPriority="high"
@@ -98,15 +105,27 @@ export default function HomePage() {
         </span>
         <div className="container hero-content">
           <span className="eyebrow light-pill">
-            MOEST 2082/83 Registered · Reg. No. 899
+            MOEST 2072/73 Registered · Reg. No. 899
           </span>
+          <div className="hero-eyebrow-ne">
+            <span lang="ne">जापान जानको लागि विश्वासिलो इन्स्टिच्युट</span>
+            <span className="visually-hidden">
+              {" "}
+              (A trusted institute for going to Japan)
+            </span>
+          </div>
           <h1>
-            Your journey to <span>Japan</span> starts here.
+            Study in <span>Japan</span>
           </h1>
-          <p>
-            Japanese language teaching and trusted Japan study &amp; work
-            counselling at New Road, Pokhara—guiding you from Nepal to Japan.
-          </p>
+          <p>A world of opportunity is waiting for you in Japan.</p>
+          <ul className="hero-points">
+            {HERO_POINTS.map((point) => (
+              <li key={point}>
+                <CheckCircle2 aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
           <div className="button-row">
             <ButtonLink>Get Free Counselling</ButtonLink>
             <ButtonLink to="/study-in-japan" variant="white">
@@ -144,22 +163,9 @@ export default function HomePage() {
         <div className="hero-note">
           <BadgeCheck />
           <div>
-            <strong>MOEST 2082/83 Registered</strong>
+            <strong>MOEST 2072/73 Registered</strong>
             <small>Reg. No. 899 · Pokhara, Nepal</small>
           </div>
-        </div>
-      </section>
-
-      <section className="promo-section" aria-label="Study in Japan">
-        <div className="container">
-          <Link href="/contact" className="promo-banner">
-            <Image
-              src={studyInJapanBanner}
-              alt="Study in Japan with Tokyo Isesaki International Education Foundation: Japanese language, NAT and JLPT preparation, college and city of your choice, and IELTS classes. Contact us."
-              loading="lazy"
-              sizes="(max-width: 1240px) calc(100vw - 40px), 1180px"
-            />
-          </Link>
         </div>
       </section>
 

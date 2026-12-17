@@ -80,7 +80,7 @@ export function Footer() {
           <Logo light />
           <p>
             Tokyo Isesaki International Education Foundation Pvt. Ltd. — MOEST
-            2082/83 registered (Reg. No. 899) offering Japanese language
+            2072/73 registered (Reg. No. 899) offering Japanese language
             teaching and Japan study &amp; work counselling in Pokhara.
           </p>
           <div className="socials">
@@ -109,7 +109,7 @@ export function Footer() {
         <div className="footer-col">
           <h3>Visit Our Office</h3>
           <p>
-            <MapPin /> Near Baby Land, Ward 9, New Road, Pokhara, Gandaki
+            <MapPin /> Ward 9, New Road, Pokhara, Gandaki
             Province 33700
           </p>
           <p>
@@ -228,7 +228,7 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>
           © 2026 Tokyo Isesaki International Education Foundation Pvt. Ltd.
-          (MOEST 2082/83 Reg. No. 899). All Rights Reserved.
+          (MOEST 2072/73 Reg. No. 899). All Rights Reserved.
         </span>
         <div>
           <a

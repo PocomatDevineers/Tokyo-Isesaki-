@@ -1,6 +1,6 @@
 # Tokyo Isesaki
 
-Official website of **Tokyo Isesaki International Education Foundation Pvt. Ltd.** (MOEST 2082/83, Reg. No. 899), a Japan study & work counselling centre and Japanese language school in New Road, Pokhara, Nepal. A Next.js 16 App Router + React 19 + TypeScript frontend with server-first rendering, per-page SEO metadata and structured data, a responsive hand-written design system, and an Express 5 + TypeScript API scaffold prepared for form handling and data.
+Official website of **Tokyo Isesaki International Education Foundation Pvt. Ltd.** (MOEST 2072/73, Reg. No. 899), a Japan study & work counselling centre and Japanese language school in New Road, Pokhara, Nepal. A Next.js 16 App Router + React 19 + TypeScript frontend with server-first rendering, per-page SEO metadata and structured data, a responsive hand-written design system, and an Express 5 + TypeScript API scaffold prepared for form handling and data.
 
 ---
 
@@ -10,7 +10,7 @@ Official website of **Tokyo Isesaki International Education Foundation Pvt. Ltd.
 - **SEO Layer (`frontend/lib/seo.ts`)**: `buildPageMetadata()` for per-page title, description, canonical URL, Open Graph and Twitter cards; `getOrganizationJsonLd()` (injected in `app/layout.tsx`) and `getBreadcrumbJsonLd()` structured data; generated `sitemap.xml` (`app/sitemap.ts`) and `robots.txt` (`app/robots.ts`); single `SITE_URL` source driven by `NEXT_PUBLIC_SITE_URL`; permanent `/counselling` -> `/contact` redirect in `next.config.ts`.
 - **Content as Data (`frontend/components/site-data.ts`)**: Navigation (`NAV_ITEMS`), services, study pathways, articles, destinations and image sources defined once and rendered by the pages. Footer partners and contributors are configured as typed arrays (`PARTNERS`, `CONTRIBUTORS`) in `components/footer.tsx`, with optional links and auto-generated initials.
 - **Design System (`frontend/app/globals.css`)**: Single stylesheet with design tokens as CSS custom properties (`--red`, `--navy`, `--ink`, `--muted`, `--cream`, `--line`, `--shadow`, `--radius`), DM Sans and Manrope via `next/font`, and responsive layers at `<=1240px`, `761-1024px`, `<=760px` and `<=380px`. Shared building blocks in `components/ui.tsx`: `ButtonLink`, `SectionTitle`, `PageHero`, `CtaBand`, `ArticleCard`.
-- **Contact & Booking (`frontend/app/contact`)**: One merged enquiry and booking form at `/contact#book` (every "Book counselling" button links here ) with optional preferred date and time, built from the configurable `EnquiryForm` component (`fields` prop), plus a lazily loaded Google Maps embed of the office (`MAP_QUERY`).
+- **Contact & Booking (`frontend/app/contact`)**: One merged enquiry and booking form at `/contact#book` (every "Book counselling" button links here ) with optional preferred date and time, built from the `EnquiryForm` component (fields defined once in `lib/enquiry-fields.ts` and shared with the server validation), that emails each request to the office through a Server Action and Resend, plus a lazily loaded Google Maps embed of the office (`MAP_QUERY`).
 - **Accessibility**: Skip-to-content link, visible `:focus-visible` states, keyboard-closable mobile menu (<kbd>Esc</kbd> returns focus to the toggle), `visually-hidden` labels for repeated links, `aria-label`s on icon-only and external links, and `prefers-reduced-motion` overrides for all motion.
 - **Performance**: `next/image` everywhere (only above-the-fold hero images load eagerly, everything else lazy-loads), AVIF/WebP output, `optimizePackageImports` for `lucide-react`, WebP partner logos under 5 KB, and no client JavaScript in the footer or page sections.
 - **API Scaffold (`backend/src`)**:
@@ -58,11 +58,14 @@ bun run start
 
 ## Environment Variables
 
-Real `.env` files are git-ignored. Only `backend/.env.example` is committed.
+Real `.env` files are git-ignored. Only `backend/.env.example` and `frontend/.env.example` are committed. Copy `frontend/.env.example` to `frontend/.env.local` and fill in the values.
 
 | Variable | Where | Required | Default | Purpose |
 |---|---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `frontend/.env.local` | Production | `https://tokyoisesaki.edu.np` | Live domain used for canonical URLs, sitemap, robots.txt, Open Graph and JSON-LD |
+| `RESEND_API_KEY` | `frontend/.env.local` | **Yes**, for the form to send | none | Secret [Resend](https://resend.com) API key used by the enquiry form's Server Action. Server only: never prefix it with `NEXT_PUBLIC_` |
+| `ENQUIRY_TO_EMAIL` | `frontend/.env.local` | No | `tokyoisesaki88@gmail.com` | Inbox that receives every enquiry and booking |
+| `ENQUIRY_FROM_EMAIL` | `frontend/.env.local` | No | `Tokyo Isesaki Website <onboarding@resend.dev>` | Sender of enquiry emails. Change it to an address on a verified domain once one is set up in Resend |
 | `NODE_ENV` | `backend/.env` | No | `development` | `production` hides error details from API responses |
 | `PORT` | `backend/.env` | No | `4000` | API port |
 | `CORS_ORIGIN` | `backend/.env` | **Yes** | none | Frontend origin allowed to call the API, e.g. `http://localhost:3000` |
@@ -172,8 +175,9 @@ git push origin main
 
 ## Known Limitations
 
-- **Forms do not send yet**: `EnquiryForm` shows a confirmation message but does not submit data anywhere. Enquiries are lost until the form is connected to the API.
-- **Backend is a scaffold**: only `GET /api/health` exists. There is no database, email delivery or authentication.
+- **Form email uses Resend's test sender**: every submission of `EnquiryForm` goes to the `sendEnquiry` Server Action (`frontend/app/actions/send-enquiry.ts`), which validates it on the server and emails it to `ENQUIRY_TO_EMAIL` via Resend, with the visitor's address as Reply-To. If `RESEND_API_KEY` is missing or Resend refuses the email, the form shows the office phone numbers and email instead of the success message. With the default sender `onboarding@resend.dev`, Resend only delivers to the email address of the Resend account owner, and no confirmation email is sent to students: that needs a domain verified in Resend first.
+- **Simple spam protection**: a honeypot field, a 3-second minimum fill time and an in-memory limit of 5 requests per IP address per 10 minutes. The limit resets when the server restarts and is not shared between several server instances.
+- **Backend is a scaffold**: only `GET /api/health` exists. There is no database or authentication. (Form email is sent by the Next.js frontend server, not this API.)
 - **Placeholder content**: statistics, testimonials, team, partner schools (`schools-directory.tsx` generates sample entries) and stock photos from `images.unsplash.com` must be replaced with real content.
 - **Approximate map pin**: the contact map uses an address query, not a confirmed pin.
 - **No Privacy Policy page**: required once the form collects personal data.
@@ -239,4 +243,4 @@ The website footer reads from `CONTRIBUTORS` and `PARTNERS` in `frontend/compone
 
 Proprietary. &copy; 2026 Tokyo Isesaki International Education Foundation Pvt. Ltd. All rights reserved. The code and content may not be copied, distributed or reused without written permission.
 
-Thnankyou
+Thankyou

@@ -12,7 +12,7 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
-import { EnquiryForm, type Field } from "@/components/enquiry-form";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { IMAGES } from "@/components/site-data";
 import { PageHero, SectionTitle } from "@/components/ui";
 import { buildPageMetadata } from "@/lib/seo";
@@ -20,66 +20,12 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us & Book Free Counselling",
   description:
-    "Book a free Japan study or work counselling session or send an enquiry. Visit Tokyo Isesaki International Education Foundation Near Baby Land, Ward 9, New Road, Pokhara (Sun–Fri, 6 AM – 6 PM) or call +977 61-577526 / 984-6574759.",
+    "Book a free Japan study or work counselling session or send an enquiry. Visit Tokyo Isesaki International Education Foundation at Ward 9, New Road, Pokhara (Sun–Fri, 6 AM – 6 PM) or call +977 61-577526 / 984-6574759.",
   path: "/contact",
 });
 
-// One form for both general enquiries and counselling bookings.
-// Preferred date/time are optional: fill them in to request a counselling session.
-const CONTACT_FIELDS: Field[] = [
-  { label: "Full Name" },
-  { label: "Email", type: "email" },
-  { label: "Phone Number", type: "tel" },
-  {
-    label: "Education Level",
-    options: ["+2", "Bachelor's", "Master's", "Other"],
-  },
-  {
-    label: "Interested Program",
-    options: [
-      "Japanese Language Classes",
-      "Vocational",
-      "Undergraduate",
-      "Graduate",
-      "Japan Work / SSW Counselling",
-      "Not sure yet",
-    ],
-  },
-  {
-    label: "Interested Course",
-    options: [
-      "Japanese Language",
-      "Business",
-      "IT & Technology",
-      "Engineering",
-      "Hospitality",
-      "Other",
-    ],
-  },
-  {
-    label: "Preferred Japan Destination",
-    options: ["Tokyo", "Osaka", "Kyoto", "Nagoya", "Fukuoka", "Not sure yet"],
-  },
-  { label: "Preferred Counselling Date (optional)", type: "date", required: false },
-  {
-    label: "Preferred Time (optional)",
-    required: false,
-    options: [
-      "7:00 AM",
-      "9:00 AM",
-      "11:00 AM",
-      "1:00 PM",
-      "3:00 PM",
-      "5:00 PM",
-    ],
-  },
-  {
-    label: "Message",
-    type: "textarea",
-    wide: true,
-    placeholder: "Tell us about your study or work goals in Japan",
-  },
-];
+// The form fields live in lib/enquiry-fields.ts, shared with the Server
+// Action that validates and emails each request.
 
 // Office location on Google Maps (no API key needed).
 // For the exact pin: on maps.google.com find the office -> Share -> "Embed a map"
@@ -119,7 +65,7 @@ export default function ContactPage() {
                 <div>
                   <strong>Address</strong>
                   <span>
-                    Near Baby Land, Ward 9, New Road, Pokhara, Gandaki Province
+                    Ward 9, New Road, Pokhara, Gandaki Province
                     33700
                   </span>
                 </div>
@@ -157,7 +103,7 @@ export default function ContactPage() {
                 <div>
                   <strong>Registration &amp; Services</strong>
                   <span>
-                    MOEST 2082/83 registered (Reg. No. 899) · Japanese language
+                    MOEST 2072/73 registered (Reg. No. 899) · Japanese language
                     teaching and Japan study/work counselling.
                   </span>
                   <div className="contact-ext-links">
@@ -198,7 +144,7 @@ export default function ContactPage() {
               Tell us a little about yourself. To book a free counselling
               session, add your preferred date and time.
             </p>
-            <EnquiryForm fields={CONTACT_FIELDS} button="Send Request" />
+            <EnquiryForm button="Send Request" />
           </div>
         </div>
       </section>
@@ -216,7 +162,7 @@ export default function ContactPage() {
           <MapPin />
           <strong>Tokyo Isesaki International Education Foundation</strong>
           <span>
-            Near Baby Land, Ward 9, New Road, Pokhara, Gandaki Province 33700
+            Ward 9, New Road, Pokhara, Gandaki Province 33700
           </span>
         </div>
       </section>
