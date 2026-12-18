@@ -1,11 +1,11 @@
 "use server";
 
 // Server Action behind the enquiry / booking form (components/enquiry-form.tsx).
-// It runs only on the Next.js server, so RESEND_API_KEY never reaches the browser.
-// Order of work: spam checks -> validation -> rate limit -> send with Resend.
+// It runs only on the Next.js server, so the EMAILJS_* keys never reach the browser.
+// Order of work: spam checks -> validation -> rate limit -> send with EmailJS.
+// The EmailJS template decides who receives the email (tokyoisesaki88@gmail.com).
 
 import { headers } from "next/headers";
-import { Resend } from "resend";
 import {
   ENQUIRY_FALLBACK_MESSAGE,
   ENQUIRY_FIELDS,
@@ -18,8 +18,8 @@ const TIME_ZONE = "Asia/Kathmandu";
 const MIN_FILL_TIME_MS = 3_000;
 const RATE_LIMIT_MAX = 5;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const DEFAULT_TO = "tokyoisesaki88@gmail.com";
-const DEFAULT_FROM = "Tokyo Isesaki Website <onboarding@resend.dev>";
+const EMAILJS_URL = "https://api.emailjs.com/api/v1.0/email/send";
+const EMAILJS_TIMEOUT_MS = 10_000;
 
 const SUCCESS_MESSAGE =
   "We have received your request and will contact you soon.";
@@ -271,11 +271,19 @@ export async function sendEnquiry(
     return { ok: false, message: RATE_LIMIT_MESSAGE };
   }
 
-  // 4. Send.
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  // 4. Send with EmailJS (server-side REST API). All four settings are needed.
+  const emailjs = {
+    EMAILJS_SERVICE_ID: process.env.EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID: process.env.EMAILJS_TEMPLATE_ID,
+    EMAILJS_PUBLIC_KEY: process.env.EMAILJS_PUBLIC_KEY,
+    EMAILJS_PRIVATE_KEY: process.env.EMAILJS_PRIVATE_KEY,
+  };
+  const missing = Object.entries(emailjs)
+    .filter(([, value]) => !value)
+    .map(([name]) => name);
+  if (missing.length > 0) {
     console.error(
-      `[enquiry] RESEND_API_KEY is not set. Enquiry from ${values.fullName} was not sent.`,
+      `[enquiry] Missing settings: ${missing.join(", ")}. Enquiry from ${values.fullName} was not sent.`,
     );
     return { ok: false, message: ENQUIRY_FALLBACK_MESSAGE };
   }
@@ -288,34 +296,42 @@ export async function sendEnquiry(
     dateStyle: "full",
     timeStyle: "short",
   }).format(new Date(now))} (Nepal time)`;
-  const { subject, html, text } = buildEmail(values, page, submittedAt);
+  const { subject, html } = buildEmail(values, page, submittedAt);
 
   try {
-    const resend = new Resend(apiKey);
-    const { data, error } = await resend.emails.send({
-      from: process.env.ENQUIRY_FROM_EMAIL || DEFAULT_FROM,
-      to: process.env.ENQUIRY_TO_EMAIL || DEFAULT_TO,
-      replyTo: values.email,
-      subject,
-      html,
-      text,
+    const response = await fetch(EMAILJS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: emailjs.EMAILJS_SERVICE_ID,
+        template_id: emailjs.EMAILJS_TEMPLATE_ID,
+        user_id: emailjs.EMAILJS_PUBLIC_KEY,
+        accessToken: emailjs.EMAILJS_PRIVATE_KEY,
+        template_params: {
+          subject,
+          html,
+          reply_to: values.email,
+          from_name: values.fullName,
+        },
+      }),
+      signal: AbortSignal.timeout(EMAILJS_TIMEOUT_MS),
     });
 
-    if (error || !data) {
+    // EmailJS answers 200 "OK" only when it accepted the email.
+    if (response.status !== 200) {
+      const detail = (await response.text().catch(() => "")).slice(0, 300);
       console.error(
-        `[enquiry] Resend refused the enquiry from ${values.fullName}: ${error?.name ?? "unknown"} - ${error?.message ?? "no response data"}`,
+        `[enquiry] EmailJS error ${response.status} ${detail} (enquiry from ${values.fullName})`,
       );
       return { ok: false, message: ENQUIRY_FALLBACK_MESSAGE };
     }
 
-    console.info(
-      `[enquiry] Resend accepted the enquiry from ${values.fullName} (email id ${data.id}).`,
-    );
+    console.info(`[enquiry] EmailJS accepted the enquiry from ${values.fullName}.`);
     return { ok: true, message: SUCCESS_MESSAGE, submissionId: now };
   } catch (err) {
+    // Network failure or the 10-second timeout.
     console.error(
-      `[enquiry] Could not reach Resend for the enquiry from ${values.fullName}:`,
-      err instanceof Error ? err.message : "unknown error",
+      `[enquiry] EmailJS error network ${err instanceof Error ? err.message : "unknown error"} (enquiry from ${values.fullName})`,
     );
     return { ok: false, message: ENQUIRY_FALLBACK_MESSAGE };
   }

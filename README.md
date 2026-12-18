@@ -6,7 +6,7 @@ Official website of **Tokyo Isesaki International Education Foundation Pvt. Ltd.
 
 ## Key Capabilities
 
-- **Server-First Frontend (`frontend/app`)**: Next.js 16 App Router with `cacheComponents` and partial prefetching. Nine public routes (`/`, `/about`, `/services`, `/study-in-japan`, `/schools`, `/courses`, `/success-stories`, `/blog`, `/contact`) plus a custom `not-found.tsx`. Only four components ship client JavaScript (`header`, `enquiry-form`, `schools-directory`, `blog-explorer`); everything else renders on the server.
+- **Server-First Frontend (`frontend/app`)**: Next.js 16 App Router with `cacheComponents` and partial prefetching. Eight public routes (`/`, `/about`, `/services`, `/study-in-japan`, `/courses`, `/success-stories`, `/blog`, `/contact`) plus a custom `not-found.tsx`. Only three components ship client JavaScript (`header`, `enquiry-form`, `blog-explorer`); everything else renders on the server.
 - **SEO Layer (`frontend/lib/seo.ts`)**: `buildPageMetadata()` for per-page title, description, canonical URL, Open Graph and Twitter cards; `getOrganizationJsonLd()` (injected in `app/layout.tsx`) and `getBreadcrumbJsonLd()` structured data; generated `sitemap.xml` (`app/sitemap.ts`) and `robots.txt` (`app/robots.ts`); single `SITE_URL` source driven by `NEXT_PUBLIC_SITE_URL`; permanent `/counselling` -> `/contact` redirect in `next.config.ts`.
 - **Content as Data (`frontend/components/site-data.ts`)**: Navigation (`NAV_ITEMS`), services, study pathways, articles, destinations and image sources defined once and rendered by the pages. Footer partners and contributors are configured as typed arrays (`PARTNERS`, `CONTRIBUTORS`) in `components/footer.tsx`, with optional links and auto-generated initials.
 - **Design System (`frontend/app/globals.css`)**: Single stylesheet with design tokens as CSS custom properties (`--red`, `--navy`, `--ink`, `--muted`, `--cream`, `--line`, `--shadow`, `--radius`), DM Sans and Manrope via `next/font`, and responsive layers at `<=1240px`, `761-1024px`, `<=760px` and `<=380px`. Shared building blocks in `components/ui.tsx`: `ButtonLink`, `SectionTitle`, `PageHero`, `CtaBand`, `ArticleCard`.
@@ -63,9 +63,10 @@ Real `.env` files are git-ignored. Only `backend/.env.example` and `frontend/.en
 | Variable | Where | Required | Default | Purpose |
 |---|---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `frontend/.env.local` | Production | `https://tokyoisesaki.edu.np` | Live domain used for canonical URLs, sitemap, robots.txt, Open Graph and JSON-LD |
-| `RESEND_API_KEY` | `frontend/.env.local` | **Yes**, for the form to send | none | Secret [Resend](https://resend.com) API key used by the enquiry form's Server Action. Server only: never prefix it with `NEXT_PUBLIC_` |
-| `ENQUIRY_TO_EMAIL` | `frontend/.env.local` | No | `tokyoisesaki88@gmail.com` | Inbox that receives every enquiry and booking |
-| `ENQUIRY_FROM_EMAIL` | `frontend/.env.local` | No | `Tokyo Isesaki Website <onboarding@resend.dev>` | Sender of enquiry emails. Change it to an address on a verified domain once one is set up in Resend |
+| `EMAILJS_SERVICE_ID` | `frontend/.env.local` | **Yes**, for the form to send | none | [EmailJS](https://www.emailjs.com) email service ID (`service_...`) used by the enquiry form's Server Action |
+| `EMAILJS_TEMPLATE_ID` | `frontend/.env.local` | **Yes**, for the form to send | none | EmailJS template ID (`template_...`). The template sets the recipient (`tokyoisesaki88@gmail.com`) and uses `{{subject}}`, `{{{html}}}`, `{{reply_to}}` and `{{from_name}}` |
+| `EMAILJS_PUBLIC_KEY` | `frontend/.env.local` | **Yes**, for the form to send | none | EmailJS public key (Account > General) |
+| `EMAILJS_PRIVATE_KEY` | `frontend/.env.local` | **Yes**, for the form to send | none | Secret EmailJS private key (Account > Security). All four are server only: never prefix them with `NEXT_PUBLIC_` |
 | `NODE_ENV` | `backend/.env` | No | `development` | `production` hides error details from API responses |
 | `PORT` | `backend/.env` | No | `4000` | API port |
 | `CORS_ORIGIN` | `backend/.env` | **Yes** | none | Frontend origin allowed to call the API, e.g. `http://localhost:3000` |
@@ -175,10 +176,10 @@ git push origin main
 
 ## Known Limitations
 
-- **Form email uses Resend's test sender**: every submission of `EnquiryForm` goes to the `sendEnquiry` Server Action (`frontend/app/actions/send-enquiry.ts`), which validates it on the server and emails it to `ENQUIRY_TO_EMAIL` via Resend, with the visitor's address as Reply-To. If `RESEND_API_KEY` is missing or Resend refuses the email, the form shows the office phone numbers and email instead of the success message. With the default sender `onboarding@resend.dev`, Resend only delivers to the email address of the Resend account owner, and no confirmation email is sent to students: that needs a domain verified in Resend first.
+- **Form email is sent through EmailJS**: every submission of `EnquiryForm` goes to the `sendEnquiry` Server Action (`frontend/app/actions/send-enquiry.ts`), which validates it on the server and sends it server-side through the EmailJS REST API; the EmailJS template delivers it to `tokyoisesaki88@gmail.com` with the visitor's address as Reply-To. If any `EMAILJS_*` variable is missing or EmailJS does not accept the email, the form shows the office phone numbers and email instead of the success message. "Allow EmailJS API for non-browser applications" must be enabled in EmailJS (Account > Security). No confirmation email is sent to students.
 - **Simple spam protection**: a honeypot field, a 3-second minimum fill time and an in-memory limit of 5 requests per IP address per 10 minutes. The limit resets when the server restarts and is not shared between several server instances.
 - **Backend is a scaffold**: only `GET /api/health` exists. There is no database or authentication. (Form email is sent by the Next.js frontend server, not this API.)
-- **Placeholder content**: statistics, testimonials, team, partner schools (`schools-directory.tsx` generates sample entries) and stock photos from `images.unsplash.com` must be replaced with real content.
+- **Placeholder content**: statistics, testimonials, team and stock photos from `images.unsplash.com` must be replaced with real content.
 - **Approximate map pin**: the contact map uses an address query, not a confirmed pin.
 - **No Privacy Policy page**: required once the form collects personal data.
 - **No automated tests or CI**: quality checks are manual (see [Testing & Verification](#testing--verification)).

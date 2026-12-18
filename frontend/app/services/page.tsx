@@ -25,7 +25,9 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Complete support for your Japan journey."
         text="Expert guidance, careful preparation and personal support—before, during and after your application."
-        image={IMAGES.documents}
+        image="/images/meeting-japanese-guests.webp"
+        imageAlt="The Tokyo Isesaki team with Japanese guests at a meeting"
+        imagePosition="50% 68%"
         path="/services"
       />
       <section className="section">

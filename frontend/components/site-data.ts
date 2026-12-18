@@ -16,10 +16,8 @@ import {
 
 // Stock photos (Unsplash). Each one has a single, clear job on the site.
 export const IMAGES = {
-  // Home hero and small avatars
+  // Home hero
   hero: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&q=82&w=1800",
-  student: "https://images.unsplash.com/photo-1763890965405-a376a73dc8ed?auto=format&fit=crop&q=80&w=900",
-  student2: "https://images.unsplash.com/photo-1770235621081-030607a06cee?auto=format&fit=crop&q=80&w=900",
   // Cities
   tokyo: "https://images.unsplash.com/photo-1606044466411-207a9a49711f?auto=format&fit=crop&q=80&w=1400",
   kyoto: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&q=80&w=1200",
@@ -30,7 +28,6 @@ export const IMAGES = {
   // Japan scenery and culture
   sakura: "https://images.unsplash.com/photo-1542931287-023b922fa89b?auto=format&fit=crop&q=80&w=1200",
   pagodaFuji: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&q=80&w=1200",
-  fuji: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&q=82&w=1800",
   fujiSunset: "https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&q=80&w=1200",
   autumnGarden: "https://images.unsplash.com/photo-1710844502858-c2c03439ae92?auto=format&fit=crop&q=80&w=1200",
   shinkansen: "https://images.unsplash.com/photo-1514337224818-9787cf717f2a?auto=format&fit=crop&q=80&w=1200",
@@ -42,10 +39,8 @@ export const IMAGES = {
   brushWriting: "https://images.unsplash.com/photo-1486303954368-398fea0e72cd?auto=format&fit=crop&q=80&w=1200",
   kanjiText: "https://images.unsplash.com/photo-1545038522-9bb451739ab9?auto=format&fit=crop&q=80&w=1200",
   library: "https://images.unsplash.com/photo-1776571661811-c311d42634d9?auto=format&fit=crop&q=80&w=1200",
-  bookshelfStudy: "https://images.unsplash.com/photo-1767102060241-130cb9260718?auto=format&fit=crop&q=80&w=1200",
   lectureClass: "https://images.unsplash.com/photo-1758270705087-76e81a5117bd?auto=format&fit=crop&q=80&w=1200",
   lectureHall: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&q=82&w=1800",
-  classroom: "https://images.unsplash.com/photo-1758270704021-361c165d68fd?auto=format&fit=crop&q=80&w=1200",
   lab: "https://images.unsplash.com/photo-1602052577122-f73b9710adba?auto=format&fit=crop&q=80&w=1200",
   campus: "https://images.unsplash.com/photo-1747581607991-c8b6aed9ec45?auto=format&fit=crop&q=80&w=1200",
   campusLawn: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=82&w=1800",
@@ -65,7 +60,6 @@ export const IMAGES = {
   design: "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&q=80&w=1200",
   // Guidance, documents and travel
   counselling: "https://images.unsplash.com/photo-1758273241078-8eec353836be?auto=format&fit=crop&q=80&w=1200",
-  documents: "https://images.unsplash.com/photo-1758518729908-d4220a678d81?auto=format&fit=crop&q=82&w=1800",
   passport: "https://images.unsplash.com/photo-1581553673739-c4906b5d0de8?auto=format&fit=crop&q=80&w=1200",
   worldMap: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200",
   yenCoins: "https://images.unsplash.com/photo-1638879706487-646f8631b0a2?auto=format&fit=crop&q=80&w=1200",
@@ -78,7 +72,6 @@ export const NAV_ITEMS: readonly [label: string, href: string][] = [
   ["About Us", "/about"],
   ["Services", "/services"],
   ["Study in Japan", "/study-in-japan"],
-  ["Schools", "/schools"],
   ["Courses", "/courses"],
   ["Success Stories", "/success-stories"],
   ["Blog", "/blog"],

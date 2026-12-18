@@ -5,7 +5,6 @@ import {
   BadgeCheck,
   CheckCircle2,
   Clock3,
-  MapPin,
 } from "lucide-react";
 import { ARTICLES, IMAGES, PATHWAYS, SERVICES } from "@/components/site-data";
 import {
@@ -135,20 +134,22 @@ export default function HomePage() {
           <div className="hero-trust">
             <div className="avatar-stack">
               <Image
-                src={IMAGES.student}
+                src="/images/raju-gautam.webp"
                 alt=""
                 width={40}
                 height={40}
                 loading="eager"
                 sizes="40px"
+                style={{ objectPosition: "50% 15%" }}
               />
               <Image
-                src={IMAGES.student2}
+                src="/images/bhagawati-bhandari-gautam.webp"
                 alt=""
                 width={40}
                 height={40}
                 loading="eager"
                 sizes="40px"
+                style={{ objectPosition: "50% 15%" }}
               />
               <span>10+</span>
             </div>
@@ -360,35 +361,6 @@ export default function HomePage() {
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <h3>{x}</h3>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionTitle
-            center
-            eyebrow="Our network"
-            title="Partner schools & institutions"
-            text="Final recommendations are always based on your profile and goals."
-          />
-          <div className="partner-grid">
-            {[1, 2, 3, 4].map((i) => (
-              <article className="partner-card" key={i}>
-                <div className="partner-logo">
-                  TI<span>{i}</span>
-                </div>
-                <div>
-                  <h3>Partner Institution {String(i).padStart(2, "0")}</h3>
-                  <p>
-                    <MapPin size={15} /> Japan · Language &amp; career programs
-                  </p>
-                  <Link href="/schools">
-                    View institution <ArrowRight size={15} />
-                  </Link>
-                </div>
-              </article>
             ))}
           </div>
         </div>

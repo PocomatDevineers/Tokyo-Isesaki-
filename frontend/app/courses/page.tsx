@@ -23,7 +23,7 @@ const COURSES: readonly [string, string, string, string][] = [
   [
     "Vocational Courses",
     "Practical training connected to industry careers.",
-    IMAGES.classroom,
+    IMAGES.workshop,
     "2 years",
   ],
   [

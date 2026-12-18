@@ -18,21 +18,21 @@ const STORIES: readonly [string, string, string, string, string][] = [
     "Japanese Language",
     "Tokyo",
     "I felt supported from my first counselling session to my final document check.",
-    IMAGES.student2,
+    IMAGES.tokyo,
   ],
   [
     "Prakash Rai",
     "IT & Technology",
     "Osaka",
     "The team helped me compare options honestly and prepare with a clear timeline.",
-    IMAGES.student,
+    IMAGES.osaka,
   ],
   [
     "Nirmala K.C.",
     "Business Management",
     "Fukuoka",
     "My parents and I always knew the next step. That made a big journey feel manageable.",
-    IMAGES.bookshelfStudy,
+    IMAGES.fukuoka,
   ],
 ];
 
@@ -62,7 +62,7 @@ export default function SuccessPage() {
               >
                 <Image
                   src={img}
-                  alt={n}
+                  alt={`${d}, Japan, where ${n} now studies`}
                   width={720}
                   height={600}
                   sizes="(max-width: 760px) 100vw, 460px"

@@ -52,6 +52,7 @@ export function PageHero({
   text,
   image = IMAGES.tokyo,
   imageAlt = "",
+  imagePosition,
   path,
 }: {
   eyebrow: string;
@@ -60,6 +61,9 @@ export function PageHero({
   image?: string;
   /** Leave empty when the hero photo is only decoration. */
   imageAlt?: string;
+  /** Which part of the photo stays visible in the wide, short banner
+   *  (CSS object-position, e.g. "50% 70%"). Defaults to the centre. */
+  imagePosition?: string;
   path?: string;
 }) {
   const breadcrumbJsonLd = path
@@ -81,6 +85,7 @@ export function PageHero({
         loading="eager"
         fetchPriority="high"
         sizes="100vw"
+        style={imagePosition ? { objectPosition: imagePosition } : undefined}
       />
       <div className="page-hero-overlay" />
       <div className="sun-disc" />
