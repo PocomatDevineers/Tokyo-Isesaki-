@@ -53,7 +53,7 @@ function HeaderBar({ pathname }: { pathname: string }) {
             </span>
             <span className="topbar-divider topbar-hours" aria-hidden="true" />
             <span className="topbar-item topbar-hours">
-              <Clock3 size={13} /> Sun–Fri, 6:00 AM – 6:00 PM
+              <Clock3 size={13} /> Sun–Fri, 7:00 AM – 5:00 PM
             </span>
           </div>
           <span className="topbar-badge">

@@ -20,7 +20,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us & Book Free Counselling",
   description:
-    "Book a free Japan study or work counselling session or send an enquiry. Visit Tokyo Isesaki International Education Foundation at Ward 9, New Road, Pokhara (Sun–Fri, 6 AM – 6 PM) or call +977 61-577526 / 984-6574759.",
+    "Book a free Japan study or work counselling session or send an enquiry. Visit Tokyo Isesaki International Education Foundation at Ward 9, New Road, Pokhara (Sun–Fri, 7 AM – 5 PM) or call +977 61-577526 / 984-6574759.",
   path: "/contact",
 });
 
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 <Clock3 />
                 <div>
                   <strong>Hours</strong>
-                  <span>Sunday–Friday, 6:00 AM – 6:00 PM</span>
+                  <span>Sunday–Friday, 7:00 AM – 5:00 PM</span>
                 </div>
               </article>
               <article className="wide">

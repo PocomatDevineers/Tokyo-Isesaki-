@@ -82,7 +82,7 @@ export type ServiceTuple = readonly [Icon: LucideIcon, title: string, descriptio
 
 export const SERVICES: readonly ServiceTuple[] = [
   [MessageCircle, "Japan Study & Work Counselling", "One-to-one guidance aligning your education, language level and career or study goals in Japan."],
-  [Languages, "Japanese Language Teaching", "Structured Japanese language classes in Pokhara (Sun–Fri, 6:00 AM – 6:00 PM) for JLPT, NAT and admissions."],
+  [Languages, "Japanese Language Teaching", "Structured Japanese language classes in Pokhara (Sun–Fri, 7:00 AM – 5:00 PM) for JLPT, NAT and admissions."],
   [BookOpen, "Course Selection", "Compare pathways and choose a program that fits your background and ambitions."],
   [Building2, "School Selection", "Shortlist institutions based on location, fees, intake and entry requirements."],
   [FileCheck2, "Application Processing", "Careful application preparation, review and institution coordination."],

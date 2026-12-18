@@ -126,7 +126,7 @@ export function Footer() {
             </a>
           </p>
           <p>
-            <Clock3 /> Sunday–Friday, 6:00 AM – 6:00 PM
+            <Clock3 /> Sunday–Friday, 7:00 AM – 5:00 PM
           </p>
           <Link href="/contact#book" className="footer-cta">
             Book an appointment <ArrowRight size={16} />

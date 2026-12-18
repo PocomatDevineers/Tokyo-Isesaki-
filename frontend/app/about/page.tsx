@@ -139,7 +139,7 @@ export default function AboutPage() {
             />
             <p className="lead-copy">
               Specialising in Japanese language teaching and Japan study &amp;
-              work counselling, we stay open Sunday–Friday from 6:00 AM to 6:00
+              work counselling, we stay open Sunday–Friday from 7:00 AM to 5:00
               PM so students and families in Pokhara receive transparent,
               dependable guidance at every stage.
             </p>
